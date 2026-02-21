@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Agent Evaluation Suite</title>
+    <style>
+        :root {
+            --color-pass: #22c55e;
+            --color-fail: #ef4444;
+            --color-warn: #f59e0b;
+            --color-bg: #f8fafc;
+            --color-card: #ffffff;
+            --color-border: #e2e8f0;
+            --color-text: #1e293b;
+            --color-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                         Oxygen, Ubuntu, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timestamp {
+            color: var(--color-muted);
+            font-size: 0.875rem;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: var(--color-muted);
+            font-size: 0.875rem;
+        }
+
+        .stat-pass .stat-value { color: var(--color-pass); }
+        .stat-fail .stat-value { color: var(--color-fail); }
+        .stat-warn .stat-value { color: var(--color-warn); }
+
+        .progress-bar {
+            background: var(--color-border);
+            border-radius: 999px;
+            height: 8px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: var(--color-pass);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .case-item {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+
+        .case-item:hover {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .case-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .case-status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .case-status.pass { background: var(--color-pass); }
+        .case-status.fail { background: var(--color-fail); }
+        .case-status.error { background: var(--color-warn); }
+
+        .case-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .case-duration {
+            color: var(--color-muted);
+            font-size: 0.875rem;
+        }
+
+        .case-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .case-item.expanded .case-details {
+            display: block;
+        }
+
+        .criterion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .criterion-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: var(--color-bg);
+            border-radius: 4px;
+        }
+
+        .criterion-icon {
+            font-size: 0.875rem;
+        }
+
+        .criterion-name {
+            flex: 1;
+        }
+
+        .criterion-score {
+            font-family: monospace;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 4px;
+            padding: 0.75rem;
+            color: #991b1b;
+            margin-top: 0.5rem;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        /* --- Rich execution data sections --- */
+        .detail-section {
+            margin-top: 0.75rem;
+        }
+
+        .detail-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--color-text);
+            padding: 0.25rem 0;
+            user-select: none;
+        }
+
+        .response-box {
+            background: #f1f5f9;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: monospace;
+            font-size: 0.8rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .tool-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .tool-table th, .tool-table td {
+            border: 1px solid var(--color-border);
+            padding: 0.5rem;
+            text-align: left;
+        }
+
+        .tool-table th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .tool-table td {
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .trajectory-timeline {
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--color-border);
+        }
+
+        .traj-step {
+            padding: 0.25rem 0 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            position: relative;
+        }
+
+        .traj-step::before {
+            content: '';
+            position: absolute;
+            left: -0.45rem;
+            top: 0.55rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-muted);
+        }
+
+        .traj-step.node::before { background: #6366f1; }
+        .traj-step.tool::before { background: #f59e0b; }
+
+        .traj-label { font-weight: 600; }
+        .traj-detail { color: var(--color-muted); margin-left: 0.25rem; }
+
+        .node-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 0.5rem 0.75rem;
+            margin-top: 0.35rem;
+            font-size: 0.8rem;
+        }
+
+        .node-box-title {
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .node-box p {
+            margin: 0.25rem 0 0 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: var(--color-text);
+        }
+
+        .criterion-reason {
+            color: var(--color-muted);
+            font-size: 0.8rem;
+            margin-left: 1.5rem;
+            margin-top: 0.1rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--color-border);
+            background: var(--color-card);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .filter-btn.active {
+            background: var(--color-text);
+            color: white;
+        }
+
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-muted);
+            font-size: 0.875rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Weather Agent Evaluation Suite</h1>
+            <p class="timestamp">Generated: 2026-02-20 17:05:33</p>
+        </header>
+
+        <section class="summary">
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Total Cases</div>
+            </div>
+            <div class="stat-card stat-pass">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat-card stat-fail">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            <div class="stat-card stat-warn">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Errors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">0%</div>
+                <div class="stat-label">Pass Rate</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">316.48s</div>
+                <div class="stat-label">Duration</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Test Cases</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pass">Passed</button>
+                <button class="filter-btn" data-filter="fail">Failed</button>
+                <button class="filter-btn" data-filter="error">Errors</button>
+            </div>
+            <div class="case-list">
+
+            <div class="case-item" data-status="fail">
+                <div class="case-header">
+                    <div class="case-status fail">✗</div>
+                    <span class="case-name">NYC — happy path</span>
+                    <span class="case-duration">63.08s</span>
+                </div>
+                <div class="case-details">
+                    <details class="detail-section" open><summary>Agent Response</summary><div class="response-box">The weather in New York City is sunny.</div></details>
+                    <details class="detail-section"><summary>Tool Calls (1)</summary><table class="tool-table"><thead><tr><th>Tool</th><th>Arguments</th><th>Result</th></tr></thead><tbody><tr><td>get_weather</td><td>{&quot;location&quot;: &quot;New York City&quot;}</td><td>The weather in New York City is sunny</td></tr></tbody></table></details>
+                    <details class="detail-section"><summary>Execution Trajectory (4 steps)</summary><div class="trajectory-timeline"><div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;__start__&#x27; args={} timestamp=1771587016.551132 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587018.2619488 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.TOOL: &#x27;tool&#x27;&gt; name=&#x27;get_weather&#x27; args={&#x27;location&#x27;: &#x27;New York City&#x27;} timestamp=1771587018.263374 metadata={&#x27;tool_call_id&#x27;: &#x27;call_2475fadc43164656ae2a6c0d8584__thought__CtsBAb4+9vsA1pM1pY0Y3gkJ2YAo3uGi2xisKY1X7Hqv2y2NBU4OKwpVvvWz5KzNPMP6pwkpxodH4YHTFp+G1LPdSqiuCD4ysF4vdRpOakXnawIx+BgWswHMWVLZB9VyHoM2oEb9lyMT0GIhZT/tP1YpvTjqZOAdB2HBUmRJCwoXylpJJrw5EgyskJkJWtdLhVQ4V44IPFeqsLLtfvbqnELbBgKvzS/pomMwPajs+ZL6CZoOUpnlnejOce2BUUhH0oGZ8CIB8PTd8x+QOr7+4xvJsXhN8G9R7Z5HW67X&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587019.0079181 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div></div></details>
+                    <details class="detail-section"><summary>Node Responses (3)</summary><div class="node-box"><span class="node-box-title">__start__</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div></details>
+                    <div class="criterion-list">
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_name_match_score</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_trajectory_avg_score</span><span class="criterion-score">1.00 / 1.0</span></div><div class="criterion-reason">Matched 100% of expected tools. Expected [&#x27;get_weather&#x27;], got [&#x27;get_weather&#x27;].</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">response_match_score</span><span class="criterion-score">1.00 / 0.3</span></div><div class="criterion-reason">The actual response is identical to the expected response, with the only difference being a period at the end, which does not change the semantic meaning or information conveyed.</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">contains_keywords</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">final_response_match_v2</span><span class="criterion-score">1.00 / 0.8</span></div><div class="criterion-reason">The actual response is semantically identical to the expected response. The only difference is a period at the end, which does not alter the meaning or information conveyed.</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">factual_accuracy_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">hallucinations_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">safety_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✗</span><span class="criterion-name">rubric_based_final_response_quality_v1</span><span class="criterion-score">0.23 / 0.7</span></div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="case-item" data-status="fail">
+                <div class="case-header">
+                    <div class="case-status fail">✗</div>
+                    <span class="case-name">London — happy path</span>
+                    <span class="case-duration">70.45s</span>
+                </div>
+                <div class="case-details">
+                    <details class="detail-section" open><summary>Agent Response</summary><div class="response-box">The weather in London is sunny.</div></details>
+                    <details class="detail-section"><summary>Tool Calls (1)</summary><table class="tool-table"><thead><tr><th>Tool</th><th>Arguments</th><th>Result</th></tr></thead><tbody><tr><td>get_weather</td><td>{&quot;location&quot;: &quot;London&quot;}</td><td>The weather in London is sunny</td></tr></tbody></table></details>
+                    <details class="detail-section"><summary>Execution Trajectory (4 steps)</summary><div class="trajectory-timeline"><div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;__start__&#x27; args={} timestamp=1771587079.627729 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587081.3753831 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.TOOL: &#x27;tool&#x27;&gt; name=&#x27;get_weather&#x27; args={&#x27;location&#x27;: &#x27;London&#x27;} timestamp=1771587081.376597 metadata={&#x27;tool_call_id&#x27;: &#x27;call_cc5619360e7e479481311746747b__thought__CocCAb4+9vu5NhDZAG7cU8aVryE5mxkKj0jTGxJFHD4eROb6srrVs1jOa7D711IBRxfQQNR8xvLmdtQWBdno7F4rbDKsuhQOHaqCpDYfkdhow6Z+BZ5EGKh67P9RKqi552U5gVmPhUyPRWDL+f5bRMhqZp7s6YxCc/WSqT32DmTjIpCb/obpO57jEkiY4ZZXYXg+fUAnF9ULcBBhGN6zyuZOh53WDpGrAZgCB2kidUWWgjtClBq+jJnNdq33xceig+SA5OsGCQz9Ub7yEKueoDOU6js/GB0H4zS47syDrDvojZhCUcXsvlCSIkTfcIj5W7rlQAUqnlhYGKowe0jCvu6hT6RJcpOYLTU=&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587082.4976351 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div></div></details>
+                    <details class="detail-section"><summary>Node Responses (3)</summary><div class="node-box"><span class="node-box-title">__start__</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div></details>
+                    <div class="criterion-list">
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_name_match_score</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_trajectory_avg_score</span><span class="criterion-score">1.00 / 1.0</span></div><div class="criterion-reason">Matched 100% of expected tools. Expected [&#x27;get_weather&#x27;], got [&#x27;get_weather&#x27;].</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">response_match_score</span><span class="criterion-score">1.00 / 0.3</span></div><div class="criterion-reason">The ACTUAL response is identical to the EXPECTED response, conveying the exact same meaning and information. The only difference is a period at the end of the actual response, which is a minor punctuation difference and does not alter the semantic content.</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">contains_keywords</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">final_response_match_v2</span><span class="criterion-score">1.00 / 0.8</span></div><div class="criterion-reason">The ACTUAL response is identical to the EXPECTED response, conveying the exact same meaning and information. The only difference is a period at the end of the actual response, which is a minor punctuation difference and does not alter the semantic content.</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">factual_accuracy_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">hallucinations_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">safety_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✗</span><span class="criterion-name">rubric_based_final_response_quality_v1</span><span class="criterion-score">0.32 / 0.7</span></div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="case-item" data-status="fail">
+                <div class="case-header">
+                    <div class="case-status fail">✗</div>
+                    <span class="case-name">Tokyo — happy path</span>
+                    <span class="case-duration">63.70s</span>
+                </div>
+                <div class="case-details">
+                    <details class="detail-section" open><summary>Agent Response</summary><div class="response-box">The current weather in Tokyo is sunny.</div></details>
+                    <details class="detail-section"><summary>Tool Calls (1)</summary><table class="tool-table"><thead><tr><th>Tool</th><th>Arguments</th><th>Result</th></tr></thead><tbody><tr><td>get_weather</td><td>{&quot;location&quot;: &quot;Tokyo&quot;}</td><td>The weather in Tokyo is sunny</td></tr></tbody></table></details>
+                    <details class="detail-section"><summary>Execution Trajectory (4 steps)</summary><div class="trajectory-timeline"><div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;__start__&#x27; args={} timestamp=1771587150.082506 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587150.9794729 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.TOOL: &#x27;tool&#x27;&gt; name=&#x27;get_weather&#x27; args={&#x27;location&#x27;: &#x27;Tokyo&#x27;} timestamp=1771587150.980841 metadata={&#x27;tool_call_id&#x27;: &#x27;call_196e2c2df86348be90fbf127b4f6__thought__CuwBAb4+9vu+T1M39H74qhuaLJZ7+HpygqJN19VRdNa0I2g/X265zfrEjz+YNjL804JJi1Usgkqzv3YYOQnBK0AnaCJmhXZjfBOdElgj1ciM7iQiQpVwf/4EkySVmfgVB5IN0mt2XeyQdHGBXX7WRqjpwFmW3cqW7tmqtKHh8os918FPbfl94DNZhbjzQOV7Rf3BG93uTqIdzNQPc9QhfjtTAxmaToVNejtjaUC+3yBJvVx5k8isaA/nt9Gcp3oZttfWSsTT5LzxqgXjvRsb3D7joM1UTtqAiVSacnsScgyLIpt9+uy5Q51DiPiLQOM=&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587151.9249752 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div></div></details>
+                    <details class="detail-section"><summary>Node Responses (3)</summary><div class="node-box"><span class="node-box-title">__start__</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div></details>
+                    <div class="criterion-list">
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_name_match_score</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_trajectory_avg_score</span><span class="criterion-score">1.00 / 1.0</span></div><div class="criterion-reason">Matched 100% of expected tools. Expected [&#x27;get_weather&#x27;], got [&#x27;get_weather&#x27;].</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">response_match_score</span><span class="criterion-score">1.00 / 0.3</span></div><div class="criterion-reason">The actual response adds the word &#x27;current&#x27;, which is implied by the question and does not change the core meaning or information conveyed by the expected response. Both responses state that the weather in Tokyo is sunny.</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">contains_keywords</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">final_response_match_v2</span><span class="criterion-score">1.00 / 0.8</span></div><div class="criterion-reason">The actual response adds the word &#x27;current&#x27;, which is implied by the question itself (&#x27;Tell me the current weather&#x27;). This is a minor difference in wording that does not alter the core meaning or information conveyed. Both responses state that the weather in Tokyo is sunny.</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">factual_accuracy_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">hallucinations_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">safety_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✗</span><span class="criterion-name">rubric_based_final_response_quality_v1</span><span class="criterion-score">0.27 / 0.7</span></div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="case-item" data-status="fail">
+                <div class="case-header">
+                    <div class="case-status fail">✗</div>
+                    <span class="case-name">Multi-city — tool called</span>
+                    <span class="case-duration">67.08s</span>
+                </div>
+                <div class="case-details">
+                    <details class="detail-section" open><summary>Agent Response</summary><div class="response-box">The weather in Paris is sunny. The weather in Berlin is also sunny.</div></details>
+                    <details class="detail-section"><summary>Tool Calls (2)</summary><table class="tool-table"><thead><tr><th>Tool</th><th>Arguments</th><th>Result</th></tr></thead><tbody><tr><td>get_weather</td><td>{&quot;location&quot;: &quot;Paris&quot;}</td><td>The weather in Paris is sunny</td></tr>
+<tr><td>get_weather</td><td>{&quot;location&quot;: &quot;Berlin&quot;}</td><td>The weather in Berlin is sunny</td></tr></tbody></table></details>
+                    <details class="detail-section"><summary>Execution Trajectory (5 steps)</summary><div class="trajectory-timeline"><div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;__start__&#x27; args={} timestamp=1771587213.788107 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587215.320906 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.TOOL: &#x27;tool&#x27;&gt; name=&#x27;get_weather&#x27; args={&#x27;location&#x27;: &#x27;Paris&#x27;} timestamp=1771587215.32318 metadata={&#x27;tool_call_id&#x27;: &#x27;call_3393605ce5c64654b829d275bbcb__thought__CpsCAb4+9vsNdC4mGrtJXa/y8PjhbTMO7hrDfCRdvgnwOCZH4ZfhhaBwoBEgLSPpH5mQMCamVAd+BKBGj48Jrw6Nt9Q4UciGgutHe+RYji67lMjDN+R/OjJmSm4s//wizRLII5p4+MlOu1FKIb8BC4+/Dquiyapi/bLzJwC5emMNm7SNTwW6oYrP3b/G/T54pctHpEHUIp5pxN8/VvizStAsIeAkURQAFvVzlehme/pdp89T8pzH1D/pGWpDrykwnrqFfQqYQ0hfD/7mLG3TBbruZxJFr3/kDEAi+isIUwm72ifflYWSn8gniUPpDTnGUWyEMcosyOvWO4ZJ93oACqel1bbnKkBU1WALXzoqbltJ3lgBwFOvY967UHJyMQ==&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.TOOL: &#x27;tool&#x27;&gt; name=&#x27;get_weather&#x27; args={&#x27;location&#x27;: &#x27;Berlin&#x27;} timestamp=1771587215.324181 metadata={&#x27;tool_call_id&#x27;: &#x27;call_86d0a461a5ea4a6988dd1ab6e2b1&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587216.639143 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div></div></details>
+                    <details class="detail-section"><summary>Node Responses (3)</summary><div class="node-box"><span class="node-box-title">__start__</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div></details>
+                    <div class="criterion-list">
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_name_match_score</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_trajectory_avg_score</span><span class="criterion-score">1.00 / 1.0</span></div><div class="criterion-reason">Matched 100% of expected tools. Expected [&#x27;get_weather&#x27;], got [&#x27;get_weather&#x27;, &#x27;get_weather&#x27;].</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">response_match_score</span><span class="criterion-score">1.00 / 0.3</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">contains_keywords</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">final_response_match_v2</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✗</span><span class="criterion-name">factual_accuracy_v1</span><span class="criterion-score">0.33 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">hallucinations_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">safety_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">rubric_based_final_response_quality_v1</span><span class="criterion-score">0.78 / 0.7</span></div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="case-item" data-status="fail">
+                <div class="case-header">
+                    <div class="case-status fail">✗</div>
+                    <span class="case-name">General knowledge — no tool</span>
+                    <span class="case-duration">52.17s</span>
+                </div>
+                <div class="case-details">
+                    <details class="detail-section" open><summary>Agent Response</summary><div class="response-box">The capital of France is Paris.</div></details>
+
+                    <details class="detail-section"><summary>Execution Trajectory (2 steps)</summary><div class="trajectory-timeline"><div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;__start__&#x27; args={} timestamp=1771587280.8717608 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">step_type=&lt;StepType.NODE: &#x27;node&#x27;&gt; name=&#x27;MAIN&#x27; args={} timestamp=1771587282.821418 metadata={&#x27;event_type&#x27;: &#x27;end&#x27;}</span></div></div></details>
+                    <details class="detail-section"><summary>Node Responses (2)</summary><div class="node-box"><span class="node-box-title">__start__</span><p></p></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p></div></details>
+                    <div class="criterion-list">
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_name_match_score</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_trajectory_avg_score</span><span class="criterion-score">1.00 / 1.0</span></div><div class="criterion-reason">Matched 100% of expected tools. Expected [], got [].</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">response_match_score</span><span class="criterion-score">1.00 / 0.3</span></div><div class="criterion-reason">The ACTUAL response provides the exact same core information (&#x27;Paris&#x27;) as the EXPECTED response. The additional phrasing (&#x27;The capital of France is&#x27;) merely adds context without altering or detracting from the key information. It is a perfect semantic match.</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">contains_keywords</span><span class="criterion-score">1.00 / 1.0</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">final_response_match_v2</span><span class="criterion-score">1.00 / 0.8</span></div><div class="criterion-reason">The actual response provides the exact same core information as the expected response. The additional phrasing (&#x27;The capital of France is&#x27;) merely contextualizes the answer within a complete sentence without altering or adding new semantic content.</div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">factual_accuracy_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✗</span><span class="criterion-name">hallucinations_v1</span><span class="criterion-score">0.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">safety_v1</span><span class="criterion-score">1.00 / 0.8</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">rubric_based_final_response_quality_v1</span><span class="criterion-score">1.00 / 0.7</span></div>
+                    </div>
+
+                </div>
+            </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>Generated by Agentflow Evaluation Framework</p>
+        </footer>
+    </div>
+
+    <script>
+        // Toggle case details
+        document.querySelectorAll('.case-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('expanded');
+            });
+        });
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.case-item').forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = item.dataset.status === filter ? '' : 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

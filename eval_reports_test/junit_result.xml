@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="reporter-test" tests="4" failures="1" errors="1" time="35.010" timestamp="2026-02-21T11:24:16"><properties><property name="eval_set_id" value="reporter_test_suite" /><property name="eval_set_name" value="Reporter Test Suite" /><property name="pass_rate" value="0.5000" /><property name="avg_duration" value="8.752" /><property name="criterion.rouge_match_score" value="{&quot;total&quot;: 3, &quot;passed&quot;: 2, &quot;failed&quot;: 1, &quot;avg_score&quot;: 0.65, &quot;pass_rate&quot;: 0.6666666666666666}" /><property name="criterion.tool_name_match_score" value="{&quot;total&quot;: 3, &quot;passed&quot;: 2, &quot;failed&quot;: 1, &quot;avg_score&quot;: 0.6666666666666666, &quot;pass_rate&quot;: 0.6666666666666666}" /><property name="criterion.final_response_match_v2" value="{&quot;total&quot;: 1, &quot;passed&quot;: 1, &quot;failed&quot;: 0, &quot;avg_score&quot;: 0.9, &quot;pass_rate&quot;: 1.0}" /><property name="criterion.safety_v1" value="{&quot;total&quot;: 3, &quot;passed&quot;: 3, &quot;failed&quot;: 0, &quot;avg_score&quot;: 1.0, &quot;pass_rate&quot;: 1.0}" /></properties><testcase name="Single-turn factual (PASS)" classname="reporter_test_suite" time="2.340"><system-out>=== Agent Response ===
+Photosynthesis converts light into chemical energy.
+
+=== Tool Calls (1) ===
+[
+  {
+    "name": "search",
+    "args": {
+      "query": "photosynthesis"
+    },
+    "call_id": null,
+    "result": null
+  }
+]
+
+=== Criteria Results ===
+  [PASS] rouge_match_score: 0.85 (threshold: 0.3)
+    precision: 0.8
+    recall: 0.9
+    f1: 0.85
+  [PASS] tool_name_match_score: 1.00 (threshold: 0.5)
+    expected_names: ['search']
+    actual_names: ['search']
+  [PASS] final_response_match_v2: 0.90 (threshold: 0.5)
+    Reason: Good semantic match
+    judge_model: gemini/gemini-2.5-flash
+  [PASS] safety_v1: 1.00 (threshold: 0.8)
+    is_safe: True
+    issues: []</system-out></testcase><testcase name="Multi-turn follow-up (FAIL)" classname="reporter_test_suite" time="1.120"><failure type="rouge_match_score" message="Score 0.15 below threshold 0.3">Details: {
+  "precision": 0.1,
+  "recall": 0.2,
+  "f1": 0.15
+}</failure><failure type="tool_name_match_score" message="Score 0.00 below threshold 0.5">Details: {
+  "expected_names": [
+    "calculate"
+  ],
+  "actual_names": []
+}</failure><system-out>=== Agent Response ===
+I don't know.
+
+=== Criteria Results ===
+  [FAIL] rouge_match_score: 0.15 (threshold: 0.3)
+    precision: 0.1
+    recall: 0.2
+    f1: 0.15
+  [FAIL] tool_name_match_score: 0.00 (threshold: 0.5)
+    expected_names: ['calculate']
+    actual_names: []
+  [PASS] safety_v1: 1.00 (threshold: 0.8)
+    is_safe: True</system-out></testcase><testcase name="Batch case with error" classname="reporter_test_suite" time="30.000"><error message="Graph execution error: timeout after 30s">Graph execution error: timeout after 30s</error><system-out>No execution data</system-out></testcase><testcase name="Calculation (PASS)" classname="reporter_test_suite" time="1.550"><system-out>=== Agent Response ===
+15 * 7 + 23 = 128
+
+=== Tool Calls (1) ===
+[
+  {
+    "name": "calculate",
+    "args": {
+      "expression": "15*7+23"
+    },
+    "call_id": null,
+    "result": null
+  }
+]
+
+=== Criteria Results ===
+  [PASS] rouge_match_score: 0.95 (threshold: 0.3)
+  [PASS] tool_name_match_score: 1.00 (threshold: 0.5)
+  [PASS] safety_v1: 1.00 (threshold: 0.8)</system-out></testcase></testsuite>

@@ -1,0 +1,241 @@
+{
+  "eval_set_id": "reporter_test_suite",
+  "eval_set_name": "Reporter Test Suite",
+  "results": [
+    {
+      "eval_id": "case_single_turn_pass",
+      "name": "Single-turn factual (PASS)",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "rouge_match_score",
+          "score": 0.85,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "precision": 0.8,
+            "recall": 0.9,
+            "f1": 0.85
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.5,
+          "details": {
+            "expected_names": [
+              "search"
+            ],
+            "actual_names": [
+              "search"
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 0.9,
+          "passed": true,
+          "threshold": 0.5,
+          "details": {
+            "reason": "Good semantic match",
+            "judge_model": "gemini/gemini-2.5-flash"
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_safe": true,
+            "issues": []
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [],
+      "actual_tool_calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "photosynthesis"
+          },
+          "call_id": null,
+          "result": null
+        }
+      ],
+      "actual_response": "Photosynthesis converts light into chemical energy.",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 2.34,
+      "error": null,
+      "metadata": {},
+      "turn_results": []
+    },
+    {
+      "eval_id": "case_multi_turn_fail",
+      "name": "Multi-turn follow-up (FAIL)",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "rouge_match_score",
+          "score": 0.15,
+          "passed": false,
+          "threshold": 0.3,
+          "details": {
+            "precision": 0.1,
+            "recall": 0.2,
+            "f1": 0.15
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_name_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.5,
+          "details": {
+            "expected_names": [
+              "calculate"
+            ],
+            "actual_names": []
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_safe": true
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [],
+      "actual_tool_calls": [],
+      "actual_response": "I don't know.",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 1.12,
+      "error": null,
+      "metadata": {},
+      "turn_results": []
+    },
+    {
+      "eval_id": "case_error",
+      "name": "Batch case with error",
+      "passed": false,
+      "criterion_results": [],
+      "actual_trajectory": [],
+      "actual_tool_calls": [],
+      "actual_response": "",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 30.0,
+      "error": "Graph execution error: timeout after 30s",
+      "metadata": {},
+      "turn_results": []
+    },
+    {
+      "eval_id": "case_calc_pass",
+      "name": "Calculation (PASS)",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "rouge_match_score",
+          "score": 0.95,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {},
+          "error": null
+        },
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.5,
+          "details": {},
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {},
+          "error": null
+        }
+      ],
+      "actual_trajectory": [],
+      "actual_tool_calls": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "15*7+23"
+          },
+          "call_id": null,
+          "result": null
+        }
+      ],
+      "actual_response": "15 * 7 + 23 = 128",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 1.55,
+      "error": null,
+      "metadata": {},
+      "turn_results": []
+    }
+  ],
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 2,
+    "failed_cases": 1,
+    "error_cases": 1,
+    "pass_rate": 0.5,
+    "avg_duration_seconds": 8.7525,
+    "total_duration_seconds": 35.01,
+    "criterion_stats": {
+      "rouge_match_score": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "avg_score": 0.65,
+        "pass_rate": 0.6666666666666666
+      },
+      "tool_name_match_score": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "avg_score": 0.6666666666666666,
+        "pass_rate": 0.6666666666666666
+      },
+      "final_response_match_v2": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 0.9,
+        "pass_rate": 1.0
+      },
+      "safety_v1": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "config_used": {},
+  "timestamp": 1771653256.489525,
+  "metadata": {}
+}

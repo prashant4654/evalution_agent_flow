@@ -1,0 +1,167 @@
+{
+  "eval_set_id": "quick_check",
+  "eval_set_name": "Quick Check",
+  "results": [
+    {
+      "eval_id": "quick_check",
+      "name": "",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.5,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The ACTUAL response explicitly states it cannot answer the question and redirects to a different topic, providing none of the information present in the EXPECTED response. It is completely contradictory to the expectation of answering the question.",
+              "The actual response explicitly states it cannot answer the question and provides no information about the capital of France. It is completely different from the expected response, which directly answers the question.",
+              "The ACTUAL response explicitly states it cannot answer the question and offers help with a different topic (weather), which is completely contradictory to the EXPECTED response that directly answers the question with the correct information."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response explicitly states it cannot answer the question and offers help with a different topic (weather), which is completely contradictory to the EXPECTED response that directly answers the question with the correct information."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658083.647028,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658086.229629,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [],
+      "actual_response": "I can only answer weather-related questions. Is there anything I can help you with regarding the weather?",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the capital of France?"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is the capital of France?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658083.647028
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is the capital of France?"
+            }
+          ],
+          "response_text": "I can only answer weather-related questions. Is there anything I can help you with regarding the weather?",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658086.229629
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN"
+      ],
+      "duration_seconds": 8.716795206069946,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "What is the capital of France?",
+          "agent_response": "I can only answer weather-related questions. Is there anything I can help you with regarding the weather?",
+          "tool_calls": [],
+          "node_visits": [
+            "__start__",
+            "MAIN"
+          ],
+          "trajectory_steps": 2
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 0,
+    "failed_cases": 1,
+    "error_cases": 0,
+    "pass_rate": 0.0,
+    "avg_duration_seconds": 8.716795206069946,
+    "total_duration_seconds": 8.716795206069946,
+    "criterion_stats": {
+      "response_match_score": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "avg_score": 0.0,
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "response_match_score": {
+        "threshold": 0.5,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658092.362793,
+  "metadata": {}
+}

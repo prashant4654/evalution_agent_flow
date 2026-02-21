@@ -1,0 +1,525 @@
+{
+  "eval_set_id": "1b395bd9-051e-44c4-8976-4225b36bdfec",
+  "eval_set_name": "quick_tests",
+  "results": [
+    {
+      "eval_id": "test_1",
+      "name": "",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response conveys the exact same core information ('sunny') as the expected response. The additional words in the actual response provide context that is already implied by the question, and do not change or add new meaning.",
+              "The actual response provides the same core information ('sunny') as the expected response, simply presented in a more complete sentence format. The additional words do not alter or add new meaning, but rather provide context that is already implied by the question.",
+              "The actual response provides the exact same core information ('sunny') as the expected response, simply presented in a more complete sentence. The meaning is perfectly preserved."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response provides the exact same core information ('sunny') as the expected response, simply presented in a more complete sentence. The meaning is perfectly preserved."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658255.1252742,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658256.654329,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "NYC"
+          },
+          "timestamp": 1771658256.6555789,
+          "metadata": {
+            "tool_call_id": "call_669405e9c3fc43c7a85eb680c4bd__thought__Cr8BAb4+9vuuSpl/+CiHxV517MHZaYGy34Vut6Z00WLXh7fG9Wt9NGsAkJ5vvtItGJTMz4iKbk13iaYOW7J0410kL+tIpHnapmywIcdRnYotdsTlwkE2Z11XJ4kpfw/6x68tm+mAWchWw73IQ7mb02XsRH6P3SwMAjiL/xZwdVY0HvqVAARkqcm+5p3cr4QmUlKP56CgXo8gCwlMyaXQ7621U/tiLC4+juUAG48sGjMICA26Ic7JdOjMPEuQhlunNKw="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658257.299361,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "NYC"
+          },
+          "call_id": "call_669405e9c3fc43c7a85eb680c4bd__thought__Cr8BAb4+9vuuSpl/+CiHxV517MHZaYGy34Vut6Z00WLXh7fG9Wt9NGsAkJ5vvtItGJTMz4iKbk13iaYOW7J0410kL+tIpHnapmywIcdRnYotdsTlwkE2Z11XJ4kpfw/6x68tm+mAWchWw73IQ7mb02XsRH6P3SwMAjiL/xZwdVY0HvqVAARkqcm+5p3cr4QmUlKP56CgXo8gCwlMyaXQ7621U/tiLC4+juUAG48sGjMICA26Ic7JdOjMPEuQhlunNKw=",
+          "result": "The weather in NYC is sunny"
+        }
+      ],
+      "actual_response": "The weather in NYC is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Weather in NYC?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in NYC is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in NYC?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658255.1252742
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in NYC?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658256.654329
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in NYC?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in NYC is sunny"
+            }
+          ],
+          "response_text": "The weather in NYC is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658257.299361
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 7.380658149719238,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Weather in NYC?",
+          "agent_response": "The weather in NYC is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "NYC"
+              },
+              "call_id": "call_669405e9c3fc43c7a85eb680c4bd__thought__Cr8BAb4+9vuuSpl/+CiHxV517MHZaYGy34Vut6Z00WLXh7fG9Wt9NGsAkJ5vvtItGJTMz4iKbk13iaYOW7J0410kL+tIpHnapmywIcdRnYotdsTlwkE2Z11XJ4kpfw/6x68tm+mAWchWw73IQ7mb02XsRH6P3SwMAjiL/xZwdVY0HvqVAARkqcm+5p3cr4QmUlKP56CgXo8gCwlMyaXQ7621U/tiLC4+juUAG48sGjMICA26Ic7JdOjMPEuQhlunNKw=",
+              "result": "The weather in NYC is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        }
+      ]
+    },
+    {
+      "eval_id": "test_2",
+      "name": "",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response fully conveys the expected information ('sunny') within a complete sentence, without adding any contradictory or irrelevant information. The core meaning is perfectly preserved.",
+              "The actual response fully conveys the expected information ('sunny') while adding context that does not alter or contradict the core meaning. It is semantically equivalent.",
+              "The actual response fully conveys the expected information ('sunny') and adds context without altering the core meaning. It is semantically equivalent."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response fully conveys the expected information ('sunny') and adds context without altering the core meaning. It is semantically equivalent."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658262.508683,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658264.14191,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "London"
+          },
+          "timestamp": 1771658264.143105,
+          "metadata": {
+            "tool_call_id": "call_4e50633c0f9b401c9f820354e119__thought__CocDAb4+9vteQrGfjVY2RzwaawaajUJWa7HjWiq3hQaWZvcygivvknvT/ZlmZYmy6OoQrO57fAl3EcPPUSn5KMmxK3uudBhI/fOUTZ6UoqUVCp3ZFS4cwK+/+vmDWE1PQDHAw3D5LJpIXCV8l86GphY4iSJPHyMuZQbDtAUb/mVKHu+hZHvhBJwbCKgnEvrNd32SLmh1Ex0Ik/02AIUV4q/lgGHy4oS6GAryThXUhcPPiTODcGuXq0sAPcAO4g6Aw2vpqv0Ytg37ZBjOeoNxaqQBzvctsR2vKU3Ry6nwZUS7J+/hq/1XlzFgSdjRqJfx6AmWj2NHfnuZA08g1RZwT6bxdhypTDq89eHNv1yTmwSRvWO8Ay2eHv2fGiwxHU4sWWCZjGyKCTEPxxpMRpFqUyTDMv/9nCUxO4X0kqzuAFdWjTsqggTvZs1K6OUorDwhOtKUKSpjm7gQxTO2RVC1+ZyXzviEqazfJJouPsS3v/9E1RD7OoL30tjNPv+kypasd1EBxBj/MeLyyQ=="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658265.369,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "London"
+          },
+          "call_id": "call_4e50633c0f9b401c9f820354e119__thought__CocDAb4+9vteQrGfjVY2RzwaawaajUJWa7HjWiq3hQaWZvcygivvknvT/ZlmZYmy6OoQrO57fAl3EcPPUSn5KMmxK3uudBhI/fOUTZ6UoqUVCp3ZFS4cwK+/+vmDWE1PQDHAw3D5LJpIXCV8l86GphY4iSJPHyMuZQbDtAUb/mVKHu+hZHvhBJwbCKgnEvrNd32SLmh1Ex0Ik/02AIUV4q/lgGHy4oS6GAryThXUhcPPiTODcGuXq0sAPcAO4g6Aw2vpqv0Ytg37ZBjOeoNxaqQBzvctsR2vKU3Ry6nwZUS7J+/hq/1XlzFgSdjRqJfx6AmWj2NHfnuZA08g1RZwT6bxdhypTDq89eHNv1yTmwSRvWO8Ay2eHv2fGiwxHU4sWWCZjGyKCTEPxxpMRpFqUyTDMv/9nCUxO4X0kqzuAFdWjTsqggTvZs1K6OUorDwhOtKUKSpjm7gQxTO2RVC1+ZyXzviEqazfJJouPsS3v/9E1RD7OoL30tjNPv+kypasd1EBxBj/MeLyyQ==",
+          "result": "The weather in London is sunny"
+        }
+      ],
+      "actual_response": "The weather in London is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Weather in London?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in London is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in London?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658262.508683
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in London?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658264.14191
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in London?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in London is sunny"
+            }
+          ],
+          "response_text": "The weather in London is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658265.369
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 8.801769256591797,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Weather in London?",
+          "agent_response": "The weather in London is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "London"
+              },
+              "call_id": "call_4e50633c0f9b401c9f820354e119__thought__CocDAb4+9vteQrGfjVY2RzwaawaajUJWa7HjWiq3hQaWZvcygivvknvT/ZlmZYmy6OoQrO57fAl3EcPPUSn5KMmxK3uudBhI/fOUTZ6UoqUVCp3ZFS4cwK+/+vmDWE1PQDHAw3D5LJpIXCV8l86GphY4iSJPHyMuZQbDtAUb/mVKHu+hZHvhBJwbCKgnEvrNd32SLmh1Ex0Ik/02AIUV4q/lgGHy4oS6GAryThXUhcPPiTODcGuXq0sAPcAO4g6Aw2vpqv0Ytg37ZBjOeoNxaqQBzvctsR2vKU3Ry6nwZUS7J+/hq/1XlzFgSdjRqJfx6AmWj2NHfnuZA08g1RZwT6bxdhypTDq89eHNv1yTmwSRvWO8Ay2eHv2fGiwxHU4sWWCZjGyKCTEPxxpMRpFqUyTDMv/9nCUxO4X0kqzuAFdWjTsqggTvZs1K6OUorDwhOtKUKSpjm7gQxTO2RVC1+ZyXzviEqazfJJouPsS3v/9E1RD7OoL30tjNPv+kypasd1EBxBj/MeLyyQ==",
+              "result": "The weather in London is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        }
+      ]
+    },
+    {
+      "eval_id": "test_3",
+      "name": "",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The EXPECTED response provides the correct answer to the question. The ACTUAL response explicitly states that it cannot answer the question and provides a different scope of functionality. They convey completely different meanings and information.",
+              "The EXPECTED response provides the correct answer to the question. The ACTUAL response explicitly states that it cannot answer the question and provides a different functionality, making it completely contradictory to the EXPECTED response's information.",
+              "The ACTUAL response explicitly states it cannot answer the question and provides information about its own limitations, which is completely different from the EXPECTED response that provides the direct answer to the question. There is no semantic overlap."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response explicitly states it cannot answer the question and provides information about its own limitations, which is completely different from the EXPECTED response that provides the direct answer to the question. There is no semantic overlap."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658271.308573,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658272.7743309,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [],
+      "actual_response": "I can't answer \"Capital of Spain?\". I can only provide weather information.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Capital of Spain?"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Capital of Spain?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658271.308573
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Capital of Spain?"
+            }
+          ],
+          "response_text": "I can't answer \"Capital of Spain?\". I can only provide weather information.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658272.7743309
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN"
+      ],
+      "duration_seconds": 7.06518292427063,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Capital of Spain?",
+          "agent_response": "I can't answer \"Capital of Spain?\". I can only provide weather information.",
+          "tool_calls": [],
+          "node_visits": [
+            "__start__",
+            "MAIN"
+          ],
+          "trajectory_steps": 2
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 3,
+    "passed_cases": 2,
+    "failed_cases": 1,
+    "error_cases": 0,
+    "pass_rate": 0.6666666666666666,
+    "avg_duration_seconds": 7.749203443527222,
+    "total_duration_seconds": 23.247610330581665,
+    "criterion_stats": {
+      "response_match_score": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "avg_score": 0.6666666666666666,
+        "pass_rate": 0.6666666666666666
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "response_match_score": {
+        "threshold": 0.3,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658278.37278,
+  "metadata": {}
+}

@@ -1,0 +1,278 @@
+{
+  "eval_set_id": "4c37110a-822e-4a8a-961f-3713efc0e92f",
+  "eval_set_name": "tool_usage_tests",
+  "results": [
+    {
+      "eval_id": "tool_test_1",
+      "name": "",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": [
+              "get_weather"
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 0% of expected tools. Expected ['get_weather'], got ['get_weather'].",
+            "actual_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "London"
+                },
+                "call_id": "call_1cfff512460c441dad5115a9a75e__thought__CsUBAb4+9vsRVNx3CYVjD3V8LpBKdGH4rrL2S7etPg0Du00ayEfKnb9g3A/bzumaQkF7wyMc47+jvJyqRwTspThw92JmZTiehcfzBtZ5idrw8BYYkYZGJceyIIpmL8+cRPLHwp+c3mdcU7NPG1WTPJIQR78d87Etep7uV4g5mXBXWb79zSq+SQzuH9ogaFhCBbnKtBMCWV/8W25Btut50BavKgiYCBtO6EQ/1tAIUuyY0PS11o0z3IOv4Lp+7sN0qO4X8aGtMkg=",
+                "result": "The weather in London is sunny"
+              }
+            ],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "IN_ORDER",
+            "check_args": true
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658310.642741,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658312.0869,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "London"
+          },
+          "timestamp": 1771658312.088334,
+          "metadata": {
+            "tool_call_id": "call_1cfff512460c441dad5115a9a75e__thought__CsUBAb4+9vsRVNx3CYVjD3V8LpBKdGH4rrL2S7etPg0Du00ayEfKnb9g3A/bzumaQkF7wyMc47+jvJyqRwTspThw92JmZTiehcfzBtZ5idrw8BYYkYZGJceyIIpmL8+cRPLHwp+c3mdcU7NPG1WTPJIQR78d87Etep7uV4g5mXBXWb79zSq+SQzuH9ogaFhCBbnKtBMCWV/8W25Btut50BavKgiYCBtO6EQ/1tAIUuyY0PS11o0z3IOv4Lp+7sN0qO4X8aGtMkg="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658313.144972,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "London"
+          },
+          "call_id": "call_1cfff512460c441dad5115a9a75e__thought__CsUBAb4+9vsRVNx3CYVjD3V8LpBKdGH4rrL2S7etPg0Du00ayEfKnb9g3A/bzumaQkF7wyMc47+jvJyqRwTspThw92JmZTiehcfzBtZ5idrw8BYYkYZGJceyIIpmL8+cRPLHwp+c3mdcU7NPG1WTPJIQR78d87Etep7uV4g5mXBXWb79zSq+SQzuH9ogaFhCBbnKtBMCWV/8W25Btut50BavKgiYCBtO6EQ/1tAIUuyY0PS11o0z3IOv4Lp+7sN0qO4X8aGtMkg=",
+          "result": "The weather in London is sunny"
+        }
+      ],
+      "actual_response": "The weather in London is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Weather in London?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in London is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in London?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658310.642741
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in London?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658312.0869
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in London?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in London is sunny"
+            }
+          ],
+          "response_text": "The weather in London is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658313.144972
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 2.5040860176086426,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Weather in London?",
+          "agent_response": "The weather in London is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "London"
+              },
+              "call_id": "call_1cfff512460c441dad5115a9a75e__thought__CsUBAb4+9vsRVNx3CYVjD3V8LpBKdGH4rrL2S7etPg0Du00ayEfKnb9g3A/bzumaQkF7wyMc47+jvJyqRwTspThw92JmZTiehcfzBtZ5idrw8BYYkYZGJceyIIpmL8+cRPLHwp+c3mdcU7NPG1WTPJIQR78d87Etep7uV4g5mXBXWb79zSq+SQzuH9ogaFhCBbnKtBMCWV/8W25Btut50BavKgiYCBtO6EQ/1tAIUuyY0PS11o0z3IOv4Lp+7sN0qO4X8aGtMkg=",
+              "result": "The weather in London is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 0,
+    "failed_cases": 1,
+    "error_cases": 0,
+    "pass_rate": 0.0,
+    "avg_duration_seconds": 2.5040860176086426,
+    "total_duration_seconds": 2.5040860176086426,
+    "criterion_stats": {
+      "tool_name_match_score": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "tool_trajectory_avg_score": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "avg_score": 0.0,
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "tool_name_match_score": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "tool_trajectory_avg_score": {
+        "threshold": 1.0,
+        "match_type": "IN_ORDER",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": true,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658313.146482,
+  "metadata": {}
+}

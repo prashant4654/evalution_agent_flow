@@ -1,0 +1,278 @@
+{
+  "eval_set_id": "preset_tool",
+  "eval_set_name": "Preset Tool Usage",
+  "results": [
+    {
+      "eval_id": "tool_1",
+      "name": "",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": [
+              "get_weather"
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 100% of expected tools. Expected ['get_weather'], got ['get_weather'].",
+            "actual_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "Beijing"
+                },
+                "call_id": "call_4fdce915a1144e56a1a9dc282683__thought__CtQBAb4+9vvxFU4X3070D9Tc9hZcXAw4MM7FShX8dd7fokZWTPMpEeuY8/wdt61PiCORcMMD5t7pOFFJhpFx5kdhBPAwLo92Y/hU1jxe22sL7OYrHiMsDDbh/OV23s798DQ0q4122TE+dax951i8F3Mcsq1cITjjyhMW1APDS5JfN+mZoPFuyTIYli7jgIqqA/ioLEEN1GYjt6ylTXR7UMqMIqDYgMNm/osgVMucPL4lkZ4sRlDCokDYCV4dUhJl23XzXePUuxB72jdBeSBjehXheeTJT/Q=",
+                "result": "The weather in Beijing is sunny"
+              }
+            ],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "IN_ORDER",
+            "check_args": false
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658186.728332,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658188.159295,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Beijing"
+          },
+          "timestamp": 1771658188.161027,
+          "metadata": {
+            "tool_call_id": "call_4fdce915a1144e56a1a9dc282683__thought__CtQBAb4+9vvxFU4X3070D9Tc9hZcXAw4MM7FShX8dd7fokZWTPMpEeuY8/wdt61PiCORcMMD5t7pOFFJhpFx5kdhBPAwLo92Y/hU1jxe22sL7OYrHiMsDDbh/OV23s798DQ0q4122TE+dax951i8F3Mcsq1cITjjyhMW1APDS5JfN+mZoPFuyTIYli7jgIqqA/ioLEEN1GYjt6ylTXR7UMqMIqDYgMNm/osgVMucPL4lkZ4sRlDCokDYCV4dUhJl23XzXePUuxB72jdBeSBjehXheeTJT/Q="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658189.2899258,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Beijing"
+          },
+          "call_id": "call_4fdce915a1144e56a1a9dc282683__thought__CtQBAb4+9vvxFU4X3070D9Tc9hZcXAw4MM7FShX8dd7fokZWTPMpEeuY8/wdt61PiCORcMMD5t7pOFFJhpFx5kdhBPAwLo92Y/hU1jxe22sL7OYrHiMsDDbh/OV23s798DQ0q4122TE+dax951i8F3Mcsq1cITjjyhMW1APDS5JfN+mZoPFuyTIYli7jgIqqA/ioLEEN1GYjt6ylTXR7UMqMIqDYgMNm/osgVMucPL4lkZ4sRlDCokDYCV4dUhJl23XzXePUuxB72jdBeSBjehXheeTJT/Q=",
+          "result": "The weather in Beijing is sunny"
+        }
+      ],
+      "actual_response": "The weather in Beijing is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Get weather for Beijing"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Beijing is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Get weather for Beijing"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658186.728332
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Get weather for Beijing"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658188.159295
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Get weather for Beijing"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Beijing is sunny"
+            }
+          ],
+          "response_text": "The weather in Beijing is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658189.2899258
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 2.5647661685943604,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Get weather for Beijing",
+          "agent_response": "The weather in Beijing is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "Beijing"
+              },
+              "call_id": "call_4fdce915a1144e56a1a9dc282683__thought__CtQBAb4+9vvxFU4X3070D9Tc9hZcXAw4MM7FShX8dd7fokZWTPMpEeuY8/wdt61PiCORcMMD5t7pOFFJhpFx5kdhBPAwLo92Y/hU1jxe22sL7OYrHiMsDDbh/OV23s798DQ0q4122TE+dax951i8F3Mcsq1cITjjyhMW1APDS5JfN+mZoPFuyTIYli7jgIqqA/ioLEEN1GYjt6ylTXR7UMqMIqDYgMNm/osgVMucPL4lkZ4sRlDCokDYCV4dUhJl23XzXePUuxB72jdBeSBjehXheeTJT/Q=",
+              "result": "The weather in Beijing is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 1,
+    "failed_cases": 0,
+    "error_cases": 0,
+    "pass_rate": 1.0,
+    "avg_duration_seconds": 2.5647661685943604,
+    "total_duration_seconds": 2.5647661685943604,
+    "criterion_stats": {
+      "tool_name_match_score": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "tool_trajectory_avg_score": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "tool_name_match_score": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "tool_trajectory_avg_score": {
+        "threshold": 1.0,
+        "match_type": "IN_ORDER",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658189.292792,
+  "metadata": {}
+}

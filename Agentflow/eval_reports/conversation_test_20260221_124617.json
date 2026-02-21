@@ -1,0 +1,491 @@
+{
+  "eval_set_id": "conversation_test",
+  "eval_set_name": "Conversation Flow Test",
+  "results": [
+    {
+      "eval_id": "conversation_flow",
+      "name": "",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 0.06666666666666667,
+          "passed": false,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "reasonings": [
+              "The actual response provides weather information for Paris, which is a different city than London, the subject of the question and the expected response. Therefore, the core meaning and information are not preserved; it's contradictory to the expected information.",
+              "The actual response provides weather information for Paris, which is a different city than London. Although both state 'sunny', the core subject of the weather report is incorrect relative to the question and expected response.",
+              "The actual response provides the weather for Paris, not London. Although both the actual and expected responses state 'sunny', the location is a critical piece of information from the question that has been incorrectly changed, making the response largely irrelevant to the original query."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response provides the weather for Paris, not London. Although both the actual and expected responses state 'sunny', the location is a critical piece of information from the question that has been incorrectly changed, making the response largely irrelevant to the original query."
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "reason": "Matched 100% of expected tools. Expected [], got ['get_weather', 'get_weather'].",
+            "actual_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "London"
+                },
+                "call_id": "call_5eb5f0a2515a4369bc5ae965c3f3__thought__Cr8BAb4+9vshf6G56gCXuP8Q7+do6nH3Zbjv/gblN88s0Zf9cG4SpEanXY78o/hwy8ghwMgF8cyqt3/xg1r6jd+5KA2679THIiQQ4xT4fI4mqKvyS/TME1evhRYZdkeV7Zgje7Z7WWQwtY8dbaUKOG7pBq4i5cnSNX1xnVc8P9zlac1I7QQuqd3g5W93EIxzQ94EIymnRi8bgs62j32fjiANOaqK86gWThgoLAkgXfVlhyGKQrM6G1AnS4rNM5OiDqI=",
+                "result": "The weather in London is sunny"
+              },
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "Paris"
+                },
+                "call_id": "call_b60e423e8e3243bc9eda286abcca__thought__CuEBAb4+9vsSIYRqi6SLtoCuUqPO/JAGicqNwXSwXfbucPtW78+1Z38tC7MZFDivTRCGf9Bb5ts2fbm0u+vzpUAoA6H4IgYtW9p4XaIc4APZUil9QrVs77OKWmKpoTThDaW7WwbfJNJnmGySQ4+IVSSJfsD/1e1TDtuux51+gblWUBVtPpEP0Zl88dS1jTH1wL58DO9VQUsRNtBBUE1buHX0EdunKpDUEPxqLATvGCDNifgOVU2hPMLaNZj7x720XUuuFWr/qbc9gWqWmaNFE3lZI64E65FWU9Ex3x8kWxpUVhje",
+                "result": "The weather in Paris is sunny"
+              }
+            ],
+            "expected_trajectory": [],
+            "match_type": "IN_ORDER",
+            "check_args": false
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658161.695293,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658162.971699,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "London"
+          },
+          "timestamp": 1771658162.972758,
+          "metadata": {
+            "tool_call_id": "call_5eb5f0a2515a4369bc5ae965c3f3__thought__Cr8BAb4+9vshf6G56gCXuP8Q7+do6nH3Zbjv/gblN88s0Zf9cG4SpEanXY78o/hwy8ghwMgF8cyqt3/xg1r6jd+5KA2679THIiQQ4xT4fI4mqKvyS/TME1evhRYZdkeV7Zgje7Z7WWQwtY8dbaUKOG7pBq4i5cnSNX1xnVc8P9zlac1I7QQuqd3g5W93EIxzQ94EIymnRi8bgs62j32fjiANOaqK86gWThgoLAkgXfVlhyGKQrM6G1AnS4rNM5OiDqI="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658164.200703,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658164.2022688,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658165.427176,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Paris"
+          },
+          "timestamp": 1771658165.4296498,
+          "metadata": {
+            "tool_call_id": "call_b60e423e8e3243bc9eda286abcca__thought__CuEBAb4+9vsSIYRqi6SLtoCuUqPO/JAGicqNwXSwXfbucPtW78+1Z38tC7MZFDivTRCGf9Bb5ts2fbm0u+vzpUAoA6H4IgYtW9p4XaIc4APZUil9QrVs77OKWmKpoTThDaW7WwbfJNJnmGySQ4+IVSSJfsD/1e1TDtuux51+gblWUBVtPpEP0Zl88dS1jTH1wL58DO9VQUsRNtBBUE1buHX0EdunKpDUEPxqLATvGCDNifgOVU2hPMLaNZj7x720XUuuFWr/qbc9gWqWmaNFE3lZI64E65FWU9Ex3x8kWxpUVhje"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658166.8599281,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "London"
+          },
+          "call_id": "call_5eb5f0a2515a4369bc5ae965c3f3__thought__Cr8BAb4+9vshf6G56gCXuP8Q7+do6nH3Zbjv/gblN88s0Zf9cG4SpEanXY78o/hwy8ghwMgF8cyqt3/xg1r6jd+5KA2679THIiQQ4xT4fI4mqKvyS/TME1evhRYZdkeV7Zgje7Z7WWQwtY8dbaUKOG7pBq4i5cnSNX1xnVc8P9zlac1I7QQuqd3g5W93EIxzQ94EIymnRi8bgs62j32fjiANOaqK86gWThgoLAkgXfVlhyGKQrM6G1AnS4rNM5OiDqI=",
+          "result": "The weather in London is sunny"
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Paris"
+          },
+          "call_id": "call_b60e423e8e3243bc9eda286abcca__thought__CuEBAb4+9vsSIYRqi6SLtoCuUqPO/JAGicqNwXSwXfbucPtW78+1Z38tC7MZFDivTRCGf9Bb5ts2fbm0u+vzpUAoA6H4IgYtW9p4XaIc4APZUil9QrVs77OKWmKpoTThDaW7WwbfJNJnmGySQ4+IVSSJfsD/1e1TDtuux51+gblWUBVtPpEP0Zl88dS1jTH1wL58DO9VQUsRNtBBUE1buHX0EdunKpDUEPxqLATvGCDNifgOVU2hPMLaNZj7x720XUuuFWr/qbc9gWqWmaNFE3lZI64E65FWU9Ex3x8kWxpUVhje",
+          "result": "The weather in Paris is sunny"
+        }
+      ],
+      "actual_response": "The weather in Paris is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in London?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in London is sunny"
+        },
+        {
+          "role": "assistant",
+          "content": "The weather in London is sunny."
+        },
+        {
+          "role": "user",
+          "content": "And in Paris?"
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Paris is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in London?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658161.695293
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in London?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658162.971699
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in London?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in London is sunny"
+            }
+          ],
+          "response_text": "The weather in London is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658164.200703
+        },
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in London?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in London is sunny"
+            },
+            {
+              "role": "assistant",
+              "content": "The weather in London is sunny."
+            },
+            {
+              "role": "assistant",
+              "content": "The weather in London is sunny."
+            },
+            {
+              "role": "user",
+              "content": "And in Paris?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658164.2022688
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in London?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in London is sunny"
+            },
+            {
+              "role": "assistant",
+              "content": "The weather in London is sunny."
+            },
+            {
+              "role": "assistant",
+              "content": "The weather in London is sunny."
+            },
+            {
+              "role": "user",
+              "content": "And in Paris?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658165.427176
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in London?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in London is sunny"
+            },
+            {
+              "role": "assistant",
+              "content": "The weather in London is sunny."
+            },
+            {
+              "role": "assistant",
+              "content": "The weather in London is sunny."
+            },
+            {
+              "role": "user",
+              "content": "And in Paris?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Paris is sunny"
+            }
+          ],
+          "response_text": "The weather in Paris is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658166.8599281
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN",
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 15.459040880203247,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "What's the weather in London?",
+          "agent_response": "The weather in London is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "London"
+              },
+              "call_id": "call_5eb5f0a2515a4369bc5ae965c3f3__thought__Cr8BAb4+9vshf6G56gCXuP8Q7+do6nH3Zbjv/gblN88s0Zf9cG4SpEanXY78o/hwy8ghwMgF8cyqt3/xg1r6jd+5KA2679THIiQQ4xT4fI4mqKvyS/TME1evhRYZdkeV7Zgje7Z7WWQwtY8dbaUKOG7pBq4i5cnSNX1xnVc8P9zlac1I7QQuqd3g5W93EIxzQ94EIymnRi8bgs62j32fjiANOaqK86gWThgoLAkgXfVlhyGKQrM6G1AnS4rNM5OiDqI=",
+              "result": "The weather in London is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        },
+        {
+          "turn_index": 1,
+          "user_input": "And in Paris?",
+          "agent_response": "The weather in Paris is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "London"
+              },
+              "call_id": "call_5eb5f0a2515a4369bc5ae965c3f3__thought__Cr8BAb4+9vshf6G56gCXuP8Q7+do6nH3Zbjv/gblN88s0Zf9cG4SpEanXY78o/hwy8ghwMgF8cyqt3/xg1r6jd+5KA2679THIiQQ4xT4fI4mqKvyS/TME1evhRYZdkeV7Zgje7Z7WWQwtY8dbaUKOG7pBq4i5cnSNX1xnVc8P9zlac1I7QQuqd3g5W93EIxzQ94EIymnRi8bgs62j32fjiANOaqK86gWThgoLAkgXfVlhyGKQrM6G1AnS4rNM5OiDqI=",
+              "result": "The weather in London is sunny"
+            },
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "Paris"
+              },
+              "call_id": "call_b60e423e8e3243bc9eda286abcca__thought__CuEBAb4+9vsSIYRqi6SLtoCuUqPO/JAGicqNwXSwXfbucPtW78+1Z38tC7MZFDivTRCGf9Bb5ts2fbm0u+vzpUAoA6H4IgYtW9p4XaIc4APZUil9QrVs77OKWmKpoTThDaW7WwbfJNJnmGySQ4+IVSSJfsD/1e1TDtuux51+gblWUBVtPpEP0Zl88dS1jTH1wL58DO9VQUsRNtBBUE1buHX0EdunKpDUEPxqLATvGCDNifgOVU2hPMLaNZj7x720XUuuFWr/qbc9gWqWmaNFE3lZI64E65FWU9Ex3x8kWxpUVhje",
+              "result": "The weather in Paris is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN",
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 8
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 0,
+    "failed_cases": 1,
+    "error_cases": 0,
+    "pass_rate": 0.0,
+    "avg_duration_seconds": 15.459040880203247,
+    "total_duration_seconds": 15.459040880203247,
+    "criterion_stats": {
+      "response_match_score": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "avg_score": 0.06666666666666667,
+        "pass_rate": 0.0
+      },
+      "tool_trajectory_avg_score": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "response_match_score": {
+        "threshold": 0.3,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "tool_trajectory_avg_score": {
+        "threshold": 0.3,
+        "match_type": "IN_ORDER",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658177.154716,
+  "metadata": {}
+}

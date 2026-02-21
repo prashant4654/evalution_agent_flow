@@ -1,0 +1,239 @@
+{
+  "eval_set_id": "preset_test",
+  "eval_set_name": "Preset Quick Check",
+  "results": [
+    {
+      "eval_id": "preset_1",
+      "name": "",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.5,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response provides the exact same core information ('sunny') as the expected response, simply with additional conversational context that does not alter the meaning.",
+              "The actual response provides the exact same core information ('sunny') as the expected response. The additional words in the actual response ('The weather in Rome is') merely provide context that was implied by the question, without altering or adding new information to the core answer.",
+              "The actual response provides the same core information ('sunny') as the expected response. The additional words in the actual response ('The weather in Rome is') merely provide context that is already implied by the question and expected response, without altering the meaning or adding new, conflicting information."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response provides the same core information ('sunny') as the expected response. The additional words in the actual response ('The weather in Rome is') merely provide context that is already implied by the question and expected response, without altering the meaning or adding new, conflicting information."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658177.16892,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658178.7986019,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Rome"
+          },
+          "timestamp": 1771658178.799642,
+          "metadata": {
+            "tool_call_id": "call_a84f9f902adb4ff6846b80e57a21__thought__Cq8DAb4+9vuwjbSb5DOPxwwnpxwK7ZIQMu/9kjAN3780ii5RREEVZ0HsrdfoCFc9fTbojfH/agdtkY6cKOaJB7Xocjx02+4aPn+PIIMZbz6ihW/el65Vq6CNJ2r717AMXP3IHKHz1tZRogkfoYlHXWc+6tK0D6Nus2AmBiEbUKNf+cQPgXbVku3cb2GzP3FuwYfq4tacpVh/d1sAcmnkUNd4QtuSxmuLk111vrTHZNgY85UX1AElCU8zJf+8jKbVWZFed9DVnCO7PSPN4IL8YTWUlDhH0zdQKpAUa5GTpsFU8MMWtjfqKAFy1Wc8s+TJINNe1SFyNSgdFhhwfZ4bz4Fe/189a9V3SxTlhFye2Rp+flCnJR8W8V3sbE94h0B59YQir5dOpsm6zHrnW+HCwd9cKft6vTUdSneWnl+Mcs4Lx/gYndkOntUyFPP/clNEzWEfYscgf8/Bs7PakZUtwRZYMWqJNw81/H6cJQdgq8V57fueHHkXOxQlxyFx/Z7Aa+WhbydCy11Ze8p4PEfOvBwH63t+P9ld+hg7Ra0yrJIQNJh/eYtycUjWagKNuNqL9ko="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658179.9665768,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Rome"
+          },
+          "call_id": "call_a84f9f902adb4ff6846b80e57a21__thought__Cq8DAb4+9vuwjbSb5DOPxwwnpxwK7ZIQMu/9kjAN3780ii5RREEVZ0HsrdfoCFc9fTbojfH/agdtkY6cKOaJB7Xocjx02+4aPn+PIIMZbz6ihW/el65Vq6CNJ2r717AMXP3IHKHz1tZRogkfoYlHXWc+6tK0D6Nus2AmBiEbUKNf+cQPgXbVku3cb2GzP3FuwYfq4tacpVh/d1sAcmnkUNd4QtuSxmuLk111vrTHZNgY85UX1AElCU8zJf+8jKbVWZFed9DVnCO7PSPN4IL8YTWUlDhH0zdQKpAUa5GTpsFU8MMWtjfqKAFy1Wc8s+TJINNe1SFyNSgdFhhwfZ4bz4Fe/189a9V3SxTlhFye2Rp+flCnJR8W8V3sbE94h0B59YQir5dOpsm6zHrnW+HCwd9cKft6vTUdSneWnl+Mcs4Lx/gYndkOntUyFPP/clNEzWEfYscgf8/Bs7PakZUtwRZYMWqJNw81/H6cJQdgq8V57fueHHkXOxQlxyFx/Z7Aa+WhbydCy11Ze8p4PEfOvBwH63t+P9ld+hg7Ra0yrJIQNJh/eYtycUjWagKNuNqL9ko=",
+          "result": "The weather in Rome is sunny"
+        }
+      ],
+      "actual_response": "The weather in Rome is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Weather in Rome?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Rome is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Rome?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658177.16892
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Rome?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658178.7986019
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Rome?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Rome is sunny"
+            }
+          ],
+          "response_text": "The weather in Rome is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658179.9665768
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 9.557714939117432,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Weather in Rome?",
+          "agent_response": "The weather in Rome is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "Rome"
+              },
+              "call_id": "call_a84f9f902adb4ff6846b80e57a21__thought__Cq8DAb4+9vuwjbSb5DOPxwwnpxwK7ZIQMu/9kjAN3780ii5RREEVZ0HsrdfoCFc9fTbojfH/agdtkY6cKOaJB7Xocjx02+4aPn+PIIMZbz6ihW/el65Vq6CNJ2r717AMXP3IHKHz1tZRogkfoYlHXWc+6tK0D6Nus2AmBiEbUKNf+cQPgXbVku3cb2GzP3FuwYfq4tacpVh/d1sAcmnkUNd4QtuSxmuLk111vrTHZNgY85UX1AElCU8zJf+8jKbVWZFed9DVnCO7PSPN4IL8YTWUlDhH0zdQKpAUa5GTpsFU8MMWtjfqKAFy1Wc8s+TJINNe1SFyNSgdFhhwfZ4bz4Fe/189a9V3SxTlhFye2Rp+flCnJR8W8V3sbE94h0B59YQir5dOpsm6zHrnW+HCwd9cKft6vTUdSneWnl+Mcs4Lx/gYndkOntUyFPP/clNEzWEfYscgf8/Bs7PakZUtwRZYMWqJNw81/H6cJQdgq8V57fueHHkXOxQlxyFx/Z7Aa+WhbydCy11Ze8p4PEfOvBwH63t+P9ld+hg7Ra0yrJIQNJh/eYtycUjWagKNuNqL9ko=",
+              "result": "The weather in Rome is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 1,
+    "failed_cases": 0,
+    "error_cases": 0,
+    "pass_rate": 1.0,
+    "avg_duration_seconds": 9.557714939117432,
+    "total_duration_seconds": 9.557714939117432,
+    "criterion_stats": {
+      "response_match_score": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "response_match_score": {
+        "threshold": 0.5,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658186.724437,
+  "metadata": {}
+}

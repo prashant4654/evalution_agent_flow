@@ -1,0 +1,18 @@
+{
+  "eval_set_id": "empty",
+  "eval_set_name": "Empty Suite",
+  "results": [],
+  "summary": {
+    "total_cases": 0,
+    "passed_cases": 0,
+    "failed_cases": 0,
+    "error_cases": 0,
+    "pass_rate": 0.0,
+    "avg_duration_seconds": 0.0,
+    "total_duration_seconds": 0.0,
+    "criterion_stats": {}
+  },
+  "config_used": {},
+  "timestamp": 1771653256.495536,
+  "metadata": {}
+}

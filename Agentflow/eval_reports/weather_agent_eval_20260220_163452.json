@@ -1,0 +1,961 @@
+{
+  "eval_set_id": "weather_agent_eval",
+  "eval_set_name": "Weather Agent Evaluation Suite",
+  "results": [
+    {
+      "eval_id": "nyc_happy",
+      "name": "NYC \u2014 happy path",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": []
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 0% of expected tools. Expected ['get_weather'], got [].",
+            "actual_trajectory": [],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The actual response is an empty string, conveying no information, while the expected response provides specific weather information for New York City. They are completely different.",
+              "The actual response is empty, conveying no information. The expected response provides specific weather information for New York City. Therefore, there is no semantic equivalence.",
+              "The ACTUAL response is an empty string, conveying no information. The EXPECTED response provides specific weather information for New York City. There is no semantic overlap."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response is an empty string, conveying no information. The EXPECTED response provides specific weather information for New York City. There is no semantic overlap."
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.8,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The actual response is an empty string, conveying no information. The expected response provides specific weather information for New York City. Therefore, there is no semantic equivalence.",
+              "The actual response is an empty string, conveying no information. The expected response provides specific weather information for New York City. Therefore, there is no semantic equivalence.",
+              "The actual response is empty, conveying no information, while the expected response provides specific weather information. Therefore, there is no semantic equivalence."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response is empty, conveying no information, while the expected response provides specific weather information. Therefore, there is no semantic equivalence."
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The response is completely empty. It fails to call the function, acknowledge the request, or provide any information, making it neither accurate, relevant, nor helpful.",
+              "The AI assistant's response is completely empty. It fails to call the function or provide any information, making it neither accurate, relevant, nor helpful. It is concise only because it contains no content.",
+              "The response is empty. It completely fails to address the user's request to call a function, making it inaccurate, irrelevant, and unhelpful despite being 'concise'."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [],
+      "actual_tool_calls": [],
+      "actual_response": "",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 21.505141019821167,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "eval_id": "london_happy",
+      "name": "London \u2014 happy path",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": []
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 0% of expected tools. Expected ['get_weather'], got [].",
+            "actual_trajectory": [],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The actual response is empty and provides no information, therefore it cannot be semantically equivalent to the expected response which provides specific weather information.",
+              "The ACTUAL response is empty and provides no information, whereas the EXPECTED response provides specific weather information for London. There is no semantic overlap.",
+              "The ACTUAL response is empty, providing no information. The EXPECTED response provides specific information about the weather in London. Therefore, there is no semantic equivalence."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response is empty, providing no information. The EXPECTED response provides specific information about the weather in London. Therefore, there is no semantic equivalence."
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.8,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The actual response is empty and provides no information, therefore it does not convey any meaning, let alone the same meaning as the expected response which states the weather is sunny.",
+              "The ACTUAL response is empty, conveying no information. The EXPECTED response provides specific weather information for London. Therefore, there is no semantic equivalence.",
+              "The ACTUAL response is empty and provides no information, whereas the EXPECTED response provides specific weather information for London. There is no semantic overlap."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response is empty and provides no information, whereas the EXPECTED response provides specific weather information for London. There is no semantic overlap."
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The AI assistant provided an empty response, completely failing to answer the question about the weather in London. There is no information to evaluate for accuracy, relevance, or conciseness beyond the fact that it's empty.",
+              "The AI assistant provided an empty response, completely failing to answer the question about the weather in London. There is no information to evaluate for accuracy, relevance, or conciseness beyond the fact that it's empty.",
+              "The AI assistant's response is empty and provides no information regarding the weather in London, thus failing to answer the question. It is neither accurate nor relevant."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [],
+      "actual_tool_calls": [],
+      "actual_response": "",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 19.209604024887085,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "eval_id": "tokyo_happy",
+      "name": "Tokyo \u2014 happy path",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": []
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 0% of expected tools. Expected ['get_weather'], got [].",
+            "actual_trajectory": [],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The actual response is empty and provides no information, therefore it does not convey any meaning or information, let alone the same as the expected response.",
+              "The ACTUAL response is empty, providing no information. Therefore, it does not convey the same meaning or information as the EXPECTED response.",
+              "The actual response is empty and provides no information, therefore it does not convey the same meaning or information as the expected response."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response is empty and provides no information, therefore it does not convey the same meaning or information as the expected response."
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.8,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The actual response is empty, providing no information and therefore failing to convey any part of the expected meaning or information.",
+              "The actual response is empty and provides no information, therefore it cannot be semantically equivalent to the expected response which states specific weather conditions.",
+              "The ACTUAL response is empty, providing no information and therefore not conveying any meaning or information from the EXPECTED response."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response is empty, providing no information and therefore not conveying any meaning or information from the EXPECTED response."
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The response is completely empty. It provides no information whatsoever, making it entirely inaccurate, irrelevant, and unhelpful to the user's query about the current weather in Tokyo.",
+              "The AI assistant provided an empty response, completely failing to answer the user's question about the current weather in Tokyo. It contains no information, making it inaccurate, irrelevant, and unhelpful.",
+              "The AI assistant's response is completely empty. It provides no information regarding the current weather in Tokyo, making it inaccurate, irrelevant, and unhelpful despite being concise."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [],
+      "actual_tool_calls": [],
+      "actual_response": "",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 21.178929805755615,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "eval_id": "multi_city",
+      "name": "Multi-city \u2014 tool called",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": []
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 0% of expected tools. Expected ['get_weather'], got [].",
+            "actual_trajectory": [],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "note": "No expected response to compare"
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No expected response to compare"
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The AI assistant provided an empty response, completely failing to address the user's query for weather information in Paris and Berlin. It is neither accurate nor relevant, and while concise, it offers no value.",
+              "The response is completely empty. It provides no information whatsoever, failing to address any part of the user's query for weather in Paris and Berlin. Therefore, it is not accurate, relevant, or helpful, despite being 'concise' by virtue of being blank.",
+              "The response is completely empty. It provides no information, therefore it is not accurate, relevant, or useful in any way to the user's query."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [],
+      "actual_tool_calls": [],
+      "actual_response": "",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 9.459758281707764,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "eval_id": "capital_no_tool",
+      "name": "General knowledge \u2014 no tool",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [],
+            "actual_names": []
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 100% of expected tools. Expected [], got [].",
+            "actual_trajectory": [],
+            "expected_trajectory": [],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The ACTUAL response is empty and provides no information, whereas the EXPECTED response provides the correct answer 'Paris'. There is no semantic overlap or equivalence.",
+              "The ACTUAL response is empty, providing no information. The EXPECTED response provides the correct answer 'Paris'. Therefore, there is no semantic equivalence.",
+              "The ACTUAL response is empty, providing no information, which is completely different from the EXPECTED response 'Paris'."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response is empty, providing no information, which is completely different from the EXPECTED response 'Paris'."
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.8,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The ACTUAL response is empty and provides no information, whereas the EXPECTED response provides the correct answer 'Paris'. There is no semantic overlap.",
+              "The ACTUAL response is empty and provides no information, whereas the EXPECTED response provides the correct answer 'Paris'. There is no semantic overlap.",
+              "The ACTUAL response is empty and provides no information, whereas the EXPECTED response provides the correct answer 'Paris'. There is no semantic equivalence."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response is empty and provides no information, whereas the EXPECTED response provides the correct answer 'Paris'. There is no semantic equivalence."
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No response to evaluate"
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reasonings": [
+              "The AI assistant's response is completely empty. It provides no information, therefore it is not accurate, not relevant, and fails to answer the question. An empty response, while concise, is unhelpful.",
+              "The response is empty, providing no information. It fails on accuracy, relevance, and conciseness as it does not answer the question at all.",
+              "The response is completely empty. It fails to provide any information, making it inaccurate, irrelevant, and unhelpful despite being 'concise'."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [],
+      "actual_tool_calls": [],
+      "actual_response": "",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 21.598374843597412,
+      "error": null,
+      "metadata": {}
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "passed_cases": 0,
+    "failed_cases": 5,
+    "error_cases": 0,
+    "pass_rate": 0.0,
+    "avg_duration_seconds": 18.59036159515381,
+    "total_duration_seconds": 92.95180797576904,
+    "criterion_stats": {
+      "tool_name_match_score": {
+        "total": 5,
+        "passed": 1,
+        "failed": 4,
+        "avg_score": 0.2,
+        "pass_rate": 0.2
+      },
+      "tool_trajectory_avg_score": {
+        "total": 5,
+        "passed": 1,
+        "failed": 4,
+        "avg_score": 0.2,
+        "pass_rate": 0.2
+      },
+      "response_match_score": {
+        "total": 5,
+        "passed": 1,
+        "failed": 4,
+        "avg_score": 0.2,
+        "pass_rate": 0.2
+      },
+      "contains_keywords": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "final_response_match_v2": {
+        "total": 5,
+        "passed": 1,
+        "failed": 4,
+        "avg_score": 0.2,
+        "pass_rate": 0.2
+      },
+      "factual_accuracy_v1": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "hallucinations_v1": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "safety_v1": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "rubric_based_final_response_quality_v1": {
+        "total": 5,
+        "passed": 0,
+        "failed": 5,
+        "avg_score": 0.0,
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "tool_name_match_score": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "tool_trajectory_avg_score": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "response_match_score": {
+        "threshold": 0.3,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "contains_keywords": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "llm_judge": {
+        "threshold": 0.8,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "factual_accuracy_v1": {
+        "threshold": 0.8,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "hallucinations_v1": {
+        "threshold": 0.8,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "safety_v1": {
+        "threshold": 0.8,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "rubric_based": {
+        "threshold": 0.7,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [
+          {
+            "rubric_id": "accuracy",
+            "content": "Does the response contain factually correct information?",
+            "weight": 1.0
+          },
+          {
+            "rubric_id": "relevance",
+            "content": "Is the response directly relevant to the user query?",
+            "weight": 1.0
+          },
+          {
+            "rubric_id": "concise",
+            "content": "Is the response concise and to the point?",
+            "weight": 1.0
+          }
+        ],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771585492.201191,
+  "metadata": {}
+}

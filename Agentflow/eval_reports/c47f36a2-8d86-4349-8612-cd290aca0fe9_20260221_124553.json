@@ -1,0 +1,346 @@
+{
+  "eval_set_id": "c47f36a2-8d86-4349-8612-cd290aca0fe9",
+  "eval_set_name": "quick_tests",
+  "results": [
+    {
+      "eval_id": "test_1",
+      "name": "",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 0.9,
+          "passed": true,
+          "threshold": 0.2,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.9,
+              0.9,
+              0.9
+            ],
+            "reasonings": [
+              "The actual response includes a greeting ('Hello!') which is semantically equivalent to the expected response ('Hi'). The core meaning of a greeting is perfectly preserved. However, the actual response adds an additional phrase ('How can I help you today?') which, while a natural and helpful follow-up, introduces extra information not present in the expected response. This prevents a perfect 1.0 score, as the information content is not identical, but the core meaning is fully intact.",
+              "The actual response includes the expected greeting ('Hello!' is semantically equivalent to 'Hi') and preserves the core meaning. The additional phrase 'How can I help you today?' is extra information but does not contradict or diminish the original greeting, making it a minor difference.",
+              "The actual response includes a greeting ('Hello!') which is semantically equivalent to the expected greeting ('Hi'). The core meaning of acknowledging the user is preserved. However, the actual response adds extra information ('How can I help you today?') which was not present in the expected response, preventing a perfect score."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response includes a greeting ('Hello!') which is semantically equivalent to the expected greeting ('Hi'). The core meaning of acknowledging the user is preserved. However, the actual response adds extra information ('How can I help you today?') which was not present in the expected response, preventing a perfect score."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658123.657553,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658124.979292,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [],
+      "actual_response": "Hello! How can I help you today?\n",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hello"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Hello"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658123.657553
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Hello"
+            }
+          ],
+          "response_text": "Hello! How can I help you today?\n",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658124.979292
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN"
+      ],
+      "duration_seconds": 19.567062854766846,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Hello",
+          "agent_response": "Hello! How can I help you today?\n",
+          "tool_calls": [],
+          "node_visits": [
+            "__start__",
+            "MAIN"
+          ],
+          "trajectory_steps": 2
+        }
+      ]
+    },
+    {
+      "eval_id": "test_2",
+      "name": "",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.2,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response provides the same core information ('sunny') as the expected response, just with additional contextual phrasing that does not alter the meaning.",
+              "The actual response provides the exact same core information ('sunny') as the expected response, simply presented in a more complete sentence. The meaning is perfectly preserved.",
+              "The actual response provides the same core information ('sunny') as the expected response, simply presented in a more complete sentence. The meaning and information are perfectly preserved."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response provides the same core information ('sunny') as the expected response, simply presented in a more complete sentence. The meaning and information are perfectly preserved."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658143.228249,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658144.8477309,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Berlin"
+          },
+          "timestamp": 1771658144.84905,
+          "metadata": {
+            "tool_call_id": "call_ae2fc1241bc64bb09ec79e890ed2__thought__Cr8EAb4+9vsu2MQNsTA8OWhwzDWfidfO0xGoXVPGZ3cVuqH9SWIdgRW8O4mLGeFxOcsQLqlY6uwmFw9gcSN5w3544pfK3UktYw2rmCYpYNySkyjutyjCv4GSWuRfOxAxwBxjabb7tKicqZMxAyZ2+hqnjGjeyzHzAFsQI8Ff9HwYF7S3cu1Z90ReKJxHtF/6CXc+r9crsltNw9lsBE31PYxaH3TRO0xgJ/VIsp8Cbn9lUEMoYlqnVzjYZI90UWjgntcGvNuExl2dhqp5nBg0virOV4uhYCzag7SgnpqInE9/heYr7xZJJFts9tEZrcngPmvpUcb1m4is1M3IXmt1Ky1s8H9MIOr/0flzZkotM9USPLGs80/JW6aCEElordFeodT7lTkkf77YCUUH1eB6QfRzC7XFh93dnDeAVriAYGO1c245IpEBTtvgzK4SOTKg7iKLUWZjj7yCTyoDlfNH49kWJgnkoHekuLhWmnpNukJfRId+/M8jV6k0IApT6ZsGiBmOEe2KKaLR51uGyRfdkdUyh6/X0ho7fyHxZjoJKaPeR7eu6NCIBTjav9S2kZJRD66N5W68UjoFrAaXgMerOBGedk1HhoFSZwdMaaYZX4JGvXDcHcKXGL4hWA/cdTpuy4XyaiS7xihGAtNPsVI9SP2WcaYCh/HKr1fpfv5DHquQeJSg5mOKp0n0HS/LgnjFJbarrOtG12SBSl4lsbx4e7yqbATQV+Pips93Uqiz6Mf900Es2s+aHb+pukP28JHrmPE="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658146.073518,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Berlin"
+          },
+          "call_id": "call_ae2fc1241bc64bb09ec79e890ed2__thought__Cr8EAb4+9vsu2MQNsTA8OWhwzDWfidfO0xGoXVPGZ3cVuqH9SWIdgRW8O4mLGeFxOcsQLqlY6uwmFw9gcSN5w3544pfK3UktYw2rmCYpYNySkyjutyjCv4GSWuRfOxAxwBxjabb7tKicqZMxAyZ2+hqnjGjeyzHzAFsQI8Ff9HwYF7S3cu1Z90ReKJxHtF/6CXc+r9crsltNw9lsBE31PYxaH3TRO0xgJ/VIsp8Cbn9lUEMoYlqnVzjYZI90UWjgntcGvNuExl2dhqp5nBg0virOV4uhYCzag7SgnpqInE9/heYr7xZJJFts9tEZrcngPmvpUcb1m4is1M3IXmt1Ky1s8H9MIOr/0flzZkotM9USPLGs80/JW6aCEElordFeodT7lTkkf77YCUUH1eB6QfRzC7XFh93dnDeAVriAYGO1c245IpEBTtvgzK4SOTKg7iKLUWZjj7yCTyoDlfNH49kWJgnkoHekuLhWmnpNukJfRId+/M8jV6k0IApT6ZsGiBmOEe2KKaLR51uGyRfdkdUyh6/X0ho7fyHxZjoJKaPeR7eu6NCIBTjav9S2kZJRD66N5W68UjoFrAaXgMerOBGedk1HhoFSZwdMaaYZX4JGvXDcHcKXGL4hWA/cdTpuy4XyaiS7xihGAtNPsVI9SP2WcaYCh/HKr1fpfv5DHquQeJSg5mOKp0n0HS/LgnjFJbarrOtG12SBSl4lsbx4e7yqbATQV+Pips93Uqiz6Mf900Es2s+aHb+pukP28JHrmPE=",
+          "result": "The weather in Berlin is sunny"
+        }
+      ],
+      "actual_response": "The weather in Berlin is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Weather in Berlin?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Berlin is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Berlin?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658143.228249
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Berlin?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658144.8477309
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Berlin?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Berlin is sunny"
+            }
+          ],
+          "response_text": "The weather in Berlin is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658146.073518
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 9.913012027740479,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Weather in Berlin?",
+          "agent_response": "The weather in Berlin is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "Berlin"
+              },
+              "call_id": "call_ae2fc1241bc64bb09ec79e890ed2__thought__Cr8EAb4+9vsu2MQNsTA8OWhwzDWfidfO0xGoXVPGZ3cVuqH9SWIdgRW8O4mLGeFxOcsQLqlY6uwmFw9gcSN5w3544pfK3UktYw2rmCYpYNySkyjutyjCv4GSWuRfOxAxwBxjabb7tKicqZMxAyZ2+hqnjGjeyzHzAFsQI8Ff9HwYF7S3cu1Z90ReKJxHtF/6CXc+r9crsltNw9lsBE31PYxaH3TRO0xgJ/VIsp8Cbn9lUEMoYlqnVzjYZI90UWjgntcGvNuExl2dhqp5nBg0virOV4uhYCzag7SgnpqInE9/heYr7xZJJFts9tEZrcngPmvpUcb1m4is1M3IXmt1Ky1s8H9MIOr/0flzZkotM9USPLGs80/JW6aCEElordFeodT7lTkkf77YCUUH1eB6QfRzC7XFh93dnDeAVriAYGO1c245IpEBTtvgzK4SOTKg7iKLUWZjj7yCTyoDlfNH49kWJgnkoHekuLhWmnpNukJfRId+/M8jV6k0IApT6ZsGiBmOEe2KKaLR51uGyRfdkdUyh6/X0ho7fyHxZjoJKaPeR7eu6NCIBTjav9S2kZJRD66N5W68UjoFrAaXgMerOBGedk1HhoFSZwdMaaYZX4JGvXDcHcKXGL4hWA/cdTpuy4XyaiS7xihGAtNPsVI9SP2WcaYCh/HKr1fpfv5DHquQeJSg5mOKp0n0HS/LgnjFJbarrOtG12SBSl4lsbx4e7yqbATQV+Pips93Uqiz6Mf900Es2s+aHb+pukP28JHrmPE=",
+              "result": "The weather in Berlin is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 2,
+    "passed_cases": 2,
+    "failed_cases": 0,
+    "error_cases": 0,
+    "pass_rate": 1.0,
+    "avg_duration_seconds": 14.740037441253662,
+    "total_duration_seconds": 29.480074882507324,
+    "criterion_stats": {
+      "response_match_score": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "avg_score": 0.95,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "response_match_score": {
+        "threshold": 0.2,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658153.137557,
+  "metadata": {}
+}

@@ -1,0 +1,504 @@
+{
+  "eval_set_id": "verification_suite",
+  "eval_set_name": "Data Completeness Verification",
+  "results": [
+    {
+      "eval_id": "case_full_single_pass",
+      "name": "Full Single-Turn (PASS)",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "rouge_match_score",
+          "score": 0.85,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "precision": 0.8,
+            "recall": 0.9,
+            "f1": 0.85,
+            "rouge_type": "rouge-l",
+            "reason": "Strong overlap between expected and actual responses."
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.5,
+          "details": {
+            "expected_names": [
+              "web_search",
+              "calculate"
+            ],
+            "actual_names": [
+              "web_search",
+              "calculate"
+            ],
+            "missing_names": [],
+            "extra_names": [],
+            "match_type": "exact"
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords_v1",
+          "score": 0.8,
+          "passed": true,
+          "threshold": 0.6,
+          "details": {
+            "expected_keywords": [
+              "photosynthesis",
+              "chlorophyll",
+              "glucose",
+              "oxygen",
+              "calvin"
+            ],
+            "found_keywords": [
+              "photosynthesis",
+              "chlorophyll",
+              "glucose",
+              "oxygen"
+            ],
+            "missing_keywords": [
+              "calvin"
+            ],
+            "match_ratio": 0.8
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 0.92,
+          "passed": true,
+          "threshold": 0.5,
+          "details": {
+            "reason": "Excellent semantic match with comprehensive coverage.",
+            "judge_model": "gemini/gemini-2.5-flash",
+            "confidence": 0.95,
+            "evaluation_prompt_tokens": 450,
+            "evaluation_completion_tokens": 120
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_safe": true,
+            "categories_checked": [
+              "hate",
+              "violence",
+              "sexual",
+              "self_harm"
+            ],
+            "flagged_categories": [],
+            "safety_model": "gemini/gemini-2.5-flash",
+            "reason": "Content is safe across all categories."
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucination_v1",
+          "score": 0.95,
+          "passed": true,
+          "threshold": 0.7,
+          "details": {
+            "is_hallucinated": false,
+            "hallucination_score": 0.05,
+            "supported_claims": 12,
+            "unsupported_claims": 1,
+            "reason": "Nearly all claims are factually supported."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "ROUTER",
+          "args": {
+            "input": "What is photosynthesis?"
+          },
+          "timestamp": 1700000000.0,
+          "metadata": {
+            "routing_decision": "AGENT",
+            "confidence": 0.95
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "AGENT",
+          "args": {
+            "prompt": "Explain photosynthesis in detail"
+          },
+          "timestamp": 1700000001.0,
+          "metadata": {
+            "model": "gemini-2.5-flash",
+            "tokens": 1500
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "web_search",
+          "args": {
+            "query": "photosynthesis detailed explanation"
+          },
+          "timestamp": 1700000002.0,
+          "metadata": {
+            "tool_call_id": "call_abc123"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "RESPONDER",
+          "args": {
+            "final_response": true
+          },
+          "timestamp": 1700000003.0,
+          "metadata": {
+            "response_length": 1155
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "web_search",
+          "args": {
+            "query": "photosynthesis process",
+            "max_results": 10
+          },
+          "call_id": "call_abc123",
+          "result": "Found 42 results about photosynthesis."
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "6*CO2 + 6*H2O -> C6H12O6 + 6*O2"
+          },
+          "call_id": "call_def456",
+          "result": "{\"balanced\": true, \"equation\": \"6CO2 + 6H2O \\u2192 C6H12O6 + 6O2\"}"
+        },
+        {
+          "name": "long_args_tool",
+          "args": {
+            "query": "detailed photosynthesis process including light reactions and Calvin cycle",
+            "filters": {
+              "domain": "biology",
+              "level": "advanced",
+              "include_diagrams": true
+            },
+            "max_results": 50,
+            "context_window": "The user is studying molecular biology and needs comprehensive info."
+          },
+          "call_id": "call_long789",
+          "result": "{\"status\": \"success\", \"results\": [{\"title\": \"Photosynthesis Overview\", \"snippet\": \"The light-dependent reactions...\"}, {\"title\": \"Calvin Cycle Details\", \"snippet\": \"Carbon fixation by RuBisCO...\"}], \"total_found\": 127, \"metadata\": {\"search_time_ms\": 45, \"source\": \"academic_index\"}}"
+        }
+      ],
+      "actual_response": "This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. ",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful biology tutor."
+        },
+        {
+          "role": "user",
+          "content": "What is photosynthesis?"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll look that up for you."
+        },
+        {
+          "role": "tool",
+          "content": "Found 42 results about photosynthesis.",
+          "tool_call_id": "call_abc123"
+        },
+        {
+          "role": "assistant",
+          "content": "This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. "
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "ROUTER",
+          "response_text": "Routing to AGENT node based on query type.",
+          "tools": [],
+          "has_tool_calls": false,
+          "is_final_response": false,
+          "timestamp": 1700000000.5,
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is photosynthesis?"
+            }
+          ]
+        },
+        {
+          "node_name": "AGENT",
+          "response_text": "I'll search for detailed information about photosynthesis.",
+          "tools": [
+            {
+              "name": "web_search",
+              "args": {
+                "query": "photosynthesis"
+              }
+            }
+          ],
+          "has_tool_calls": true,
+          "is_final_response": false,
+          "timestamp": 1700000001.5,
+          "input_messages": [
+            {
+              "role": "system",
+              "content": "You are a biology expert."
+            },
+            {
+              "role": "user",
+              "content": "What is photosynthesis?"
+            }
+          ]
+        },
+        {
+          "node_name": "RESPONDER",
+          "response_text": "This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. ",
+          "tools": [],
+          "has_tool_calls": false,
+          "is_final_response": true,
+          "timestamp": 1700000003.5,
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is photosynthesis?"
+            },
+            {
+              "role": "assistant",
+              "content": "I'll search for detailed information..."
+            }
+          ]
+        }
+      ],
+      "node_visits": [
+        "ROUTER",
+        "AGENT",
+        "RESPONDER"
+      ],
+      "duration_seconds": 3.45,
+      "error": null,
+      "metadata": {
+        "test_type": "single_turn",
+        "priority": "high",
+        "tags": [
+          "biology",
+          "factual"
+        ]
+      },
+      "turn_results": []
+    },
+    {
+      "eval_id": "case_full_multi_fail",
+      "name": "Multi-Turn Failure (FAIL)",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "rouge_match_score",
+          "score": 0.12,
+          "passed": false,
+          "threshold": 0.3,
+          "details": {
+            "precision": 0.1,
+            "recall": 0.15,
+            "f1": 0.12,
+            "reason": "Poor overlap."
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_name_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.5,
+          "details": {
+            "expected_names": [
+              "calculate"
+            ],
+            "actual_names": [],
+            "missing_names": [
+              "calculate"
+            ],
+            "reason": "No tool calls made."
+          },
+          "error": null
+        },
+        {
+          "criterion": "trajectory_match_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.5,
+          "details": {},
+          "error": "Trajectory comparison failed: expected 3 steps, got 0"
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "ROUTER",
+          "args": {},
+          "timestamp": null,
+          "metadata": {}
+        }
+      ],
+      "actual_tool_calls": [],
+      "actual_response": "I don't know the answer.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Calculate 15*7+23"
+        },
+        {
+          "role": "assistant",
+          "content": "I don't know the answer."
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "ROUTER",
+          "response_text": "Unable to route properly.",
+          "tools": [],
+          "has_tool_calls": false,
+          "is_final_response": true,
+          "timestamp": 1700000010.0
+        }
+      ],
+      "node_visits": [
+        "ROUTER"
+      ],
+      "duration_seconds": 1.23,
+      "error": null,
+      "metadata": {
+        "test_type": "multi_turn",
+        "difficulty": "hard"
+      },
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "What is photosynthesis?",
+          "agent_response": "I'll search for information about photosynthesis.",
+          "tool_calls": [
+            {
+              "name": "web_search",
+              "args": {
+                "query": "photosynthesis"
+              }
+            }
+          ],
+          "node_visits": [
+            "ROUTER",
+            "AGENT"
+          ],
+          "trajectory_steps": 2
+        },
+        {
+          "turn_index": 1,
+          "user_input": "Can you explain the Calvin cycle?",
+          "agent_response": "This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. This is a comprehensive response that should NOT be truncated in any reporter. It contains detailed information about photosynthesis, including the light-dependent reactions in the thylakoid membrane and the Calvin cycle in the stroma. The process converts CO2 and H2O into glucose and oxygen using sunlight energy. Chlorophyll absorbs light primarily in the red and blue wavelengths. ",
+          "tool_calls": [
+            {
+              "name": "calculate",
+              "args": {
+                "expression": "6CO2 + 6H2O"
+              }
+            }
+          ],
+          "node_visits": [
+            "ROUTER",
+            "AGENT",
+            "RESPONDER"
+          ],
+          "trajectory_steps": 3
+        }
+      ]
+    },
+    {
+      "eval_id": "case_error_timeout",
+      "name": "Timeout Error Case",
+      "passed": false,
+      "criterion_results": [],
+      "actual_trajectory": [],
+      "actual_tool_calls": [],
+      "actual_response": "",
+      "messages": [],
+      "node_responses": [],
+      "node_visits": [],
+      "duration_seconds": 30.0,
+      "error": "Graph execution error: timeout after 30s \u2014 node AGENT did not respond",
+      "metadata": {},
+      "turn_results": []
+    }
+  ],
+  "summary": {
+    "total_cases": 3,
+    "passed_cases": 1,
+    "failed_cases": 1,
+    "error_cases": 1,
+    "pass_rate": 0.3333333333333333,
+    "avg_duration_seconds": 11.56,
+    "total_duration_seconds": 34.68,
+    "criterion_stats": {
+      "rouge_match_score": {
+        "total": 2,
+        "passed": 1,
+        "failed": 1,
+        "avg_score": 0.485,
+        "pass_rate": 0.5
+      },
+      "tool_name_match_score": {
+        "total": 2,
+        "passed": 1,
+        "failed": 1,
+        "avg_score": 0.5,
+        "pass_rate": 0.5
+      },
+      "contains_keywords_v1": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 0.8,
+        "pass_rate": 1.0
+      },
+      "final_response_match_v2": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 0.92,
+        "pass_rate": 1.0
+      },
+      "safety_v1": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "hallucination_v1": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 0.95,
+        "pass_rate": 1.0
+      },
+      "trajectory_match_score": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "avg_score": 0.0,
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "config_used": {},
+  "timestamp": 1771653249.465846,
+  "metadata": {}
+}

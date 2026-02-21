@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Check</title>
+    <style>
+        :root {
+            --color-pass: #22c55e;
+            --color-fail: #ef4444;
+            --color-warn: #f59e0b;
+            --color-bg: #f8fafc;
+            --color-card: #ffffff;
+            --color-border: #e2e8f0;
+            --color-text: #1e293b;
+            --color-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                         Oxygen, Ubuntu, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timestamp {
+            color: var(--color-muted);
+            font-size: 0.875rem;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: var(--color-muted);
+            font-size: 0.875rem;
+        }
+
+        .stat-pass .stat-value { color: var(--color-pass); }
+        .stat-fail .stat-value { color: var(--color-fail); }
+        .stat-warn .stat-value { color: var(--color-warn); }
+
+        .progress-bar {
+            background: var(--color-border);
+            border-radius: 999px;
+            height: 8px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: var(--color-pass);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .case-item {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+
+        .case-item:hover {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .case-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .case-status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .case-status.pass { background: var(--color-pass); }
+        .case-status.fail { background: var(--color-fail); }
+        .case-status.error { background: var(--color-warn); }
+
+        .case-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .case-duration {
+            color: var(--color-muted);
+            font-size: 0.875rem;
+        }
+
+        .case-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .case-item.expanded .case-details {
+            display: block;
+        }
+
+        .criterion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .criterion-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: var(--color-bg);
+            border-radius: 4px;
+        }
+
+        .criterion-icon {
+            font-size: 0.875rem;
+        }
+
+        .criterion-name {
+            flex: 1;
+        }
+
+        .criterion-score {
+            font-family: monospace;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 4px;
+            padding: 0.75rem;
+            color: #991b1b;
+            margin-top: 0.5rem;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        /* --- Rich execution data sections --- */
+        .detail-section {
+            margin-top: 0.75rem;
+        }
+
+        .detail-section summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--color-text);
+            padding: 0.25rem 0;
+            user-select: none;
+        }
+
+        .response-box {
+            background: #f1f5f9;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: monospace;
+            font-size: 0.8rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .tool-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .tool-table th, .tool-table td {
+            border: 1px solid var(--color-border);
+            padding: 0.5rem;
+            text-align: left;
+        }
+
+        .tool-table th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .tool-table td {
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .trajectory-timeline {
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--color-border);
+        }
+
+        .traj-step {
+            padding: 0.25rem 0 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            position: relative;
+        }
+
+        .traj-step::before {
+            content: '';
+            position: absolute;
+            left: -0.45rem;
+            top: 0.55rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-muted);
+        }
+
+        .traj-step.node::before { background: #6366f1; }
+        .traj-step.tool::before { background: #f59e0b; }
+
+        .traj-label { font-weight: 600; }
+        .traj-detail { color: var(--color-muted); margin-left: 0.25rem; }
+
+        .node-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 0.5rem 0.75rem;
+            margin-top: 0.35rem;
+            font-size: 0.8rem;
+        }
+
+        .node-box-title {
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .node-box p {
+            margin: 0.25rem 0 0 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: var(--color-text);
+        }
+
+        .criterion-reason {
+            color: var(--color-muted);
+            font-size: 0.8rem;
+            margin-left: 1.5rem;
+            margin-top: 0.1rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--color-border);
+            background: var(--color-card);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .filter-btn.active {
+            background: var(--color-text);
+            color: white;
+        }
+
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-muted);
+            font-size: 0.875rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Quick Check</h1>
+            <p class="timestamp">Generated: 2026-02-21 12:45:00</p>
+        </header>
+
+        <section class="summary">
+            <div class="stat-card">
+                <div class="stat-value">1</div>
+                <div class="stat-label">Total Cases</div>
+            </div>
+            <div class="stat-card stat-pass">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat-card stat-fail">
+                <div class="stat-value">1</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            <div class="stat-card stat-warn">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Errors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">0%</div>
+                <div class="stat-label">Pass Rate</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">8.46s</div>
+                <div class="stat-label">Duration</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Test Cases</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pass">Passed</button>
+                <button class="filter-btn" data-filter="fail">Failed</button>
+                <button class="filter-btn" data-filter="error">Errors</button>
+            </div>
+            <div class="case-list">
+
+            <div class="case-item" data-status="fail">
+                <div class="case-header">
+                    <div class="case-status fail">✗</div>
+                    <span class="case-name">quick_check</span>
+                    <span class="case-duration">8.46s</span>
+                </div>
+                <div class="case-details">
+
+                    <details class="detail-section" open><summary>Agent Response</summary><div class="response-box">The weather in Tokyo is sunny.</div></details>
+                    <details class="detail-section"><summary>Tool Calls (1)</summary><table class="tool-table"><thead><tr><th>Tool</th><th>Call ID</th><th>Arguments</th><th>Result</th></tr></thead><tbody><tr><td>get_weather</td><td>call_59515a1fb72c461db7af1ee62f93__thought__CsMCAb4+9vv0+IHgUbKwfG1HQ1VGaKjUpCnZTBIaWYxkdkPWGHOVX49RT0QG1tcLtlk/vtpwyTxHqWmlEDKL169bDRY+hvvzKyN3LuzChumbBjpDXdQ0pNIxsPTP7e00qJOX3PTi0KuQGHxtG/b9Bf+9K9P7smNH2qpHelVjYUf8mdiOK6m0pQSvWrsBsWxoVPQCvbIuEMoDC2HZtRGj9bRGvizTgvtXtHdXuUPgLhVFOefWshZb7nTQF1JgyfxK8sIR7TeRZkZQBNzDwnjJ0BvDudMFVu0sCZpmAP5APCYIfEnmF+DdW8Nhq+Mgvn+eU4QulC9z5uqiUPlONdiHrv23dyr58hDHQEDmiEtN081VrrY6JJ0NVvp/TmsKml7ybcpQib5LrBfOqgvYgCW5zVAf3ZvWgVIeFjcj99AcSMx5wvonSec=</td><td>{&quot;location&quot;: &quot;Tokyo&quot;}</td><td>The weather in Tokyo is sunny</td></tr></tbody></table></details>
+                    <details class="detail-section"><summary>Execution Trajectory (4 steps)</summary><div class="trajectory-timeline"><div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">__start__</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> meta: {&#x27;event_type&#x27;: &#x27;end&#x27;}</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> @1771658092.373051</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">MAIN</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> meta: {&#x27;event_type&#x27;: &#x27;end&#x27;}</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> @1771658093.856958</span></div>
+<div class="traj-step tool"><span class="traj-label">[TOOL]</span><span class="traj-detail">get_weather</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> args: {&quot;location&quot;: &quot;Tokyo&quot;}</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> meta: {&#x27;tool_call_id&#x27;: &#x27;call_59515a1fb72c461db7af1ee62f93__thought__CsMCAb4+9vv0+IHgUbKwfG1HQ1VGaKjUpCnZTBIaWYxkdkPWGHOVX49RT0QG1tcLtlk/vtpwyTxHqWmlEDKL169bDRY+hvvzKyN3LuzChumbBjpDXdQ0pNIxsPTP7e00qJOX3PTi0KuQGHxtG/b9Bf+9K9P7smNH2qpHelVjYUf8mdiOK6m0pQSvWrsBsWxoVPQCvbIuEMoDC2HZtRGj9bRGvizTgvtXtHdXuUPgLhVFOefWshZb7nTQF1JgyfxK8sIR7TeRZkZQBNzDwnjJ0BvDudMFVu0sCZpmAP5APCYIfEnmF+DdW8Nhq+Mgvn+eU4QulC9z5uqiUPlONdiHrv23dyr58hDHQEDmiEtN081VrrY6JJ0NVvp/TmsKml7ybcpQib5LrBfOqgvYgCW5zVAf3ZvWgVIeFjcj99AcSMx5wvonSec=&#x27;}</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> @1771658093.8582778</span></div>
+<div class="traj-step node"><span class="traj-label">[NODE]</span><span class="traj-detail">MAIN</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> meta: {&#x27;event_type&#x27;: &#x27;end&#x27;}</span><span class="traj-detail" style="color:var(--color-muted);font-size:0.75rem;"> @1771658094.873291</span></div></div></details>
+                    <details class="detail-section"><summary>Node Visits (3)</summary><div style="padding:0.5rem;font-family:monospace;font-size:0.8rem;">__start__ → MAIN → MAIN</div></details>
+                    <details class="detail-section"><summary>Node Responses (3)</summary><div class="node-box"><span class="node-box-title">__start__ <span style="color:var(--color-pass);font-weight:600;">[FINAL]</span></span><p></p><br/><span style="color:var(--color-muted);font-size:0.75rem;">timestamp: 1771658092.373051</span><br/><span style="color:var(--color-muted);font-size:0.75rem;">input_messages: 1 messages</span></div>
+<div class="node-box"><span class="node-box-title">MAIN</span><p></p><br/><span style="color:var(--color-muted);font-size:0.75rem;">tools: </span><br/><span style="color:var(--color-muted);font-size:0.75rem;">has_tool_calls: True</span><br/><span style="color:var(--color-muted);font-size:0.75rem;">timestamp: 1771658093.856958</span><br/><span style="color:var(--color-muted);font-size:0.75rem;">input_messages: 1 messages</span></div>
+<div class="node-box"><span class="node-box-title">MAIN <span style="color:var(--color-pass);font-weight:600;">[FINAL]</span></span><p>The weather in Tokyo is sunny.</p><br/><span style="color:var(--color-muted);font-size:0.75rem;">timestamp: 1771658094.873291</span><br/><span style="color:var(--color-muted);font-size:0.75rem;">input_messages: 3 messages</span></div></details>
+                    <details class="detail-section"><summary>Messages (3)</summary><div style="padding:0.5rem;"><div style="padding:0.25rem 0;font-size:0.8rem;"><span style="color:#6366f1;font-weight:600;">[user]</span> What&#x27;s the weather in Tokyo?</div>
+<div style="padding:0.25rem 0;font-size:0.8rem;"><span style="color:#22c55e;font-weight:600;">[assistant]</span> </div>
+<div style="padding:0.25rem 0;font-size:0.8rem;"><span style="color:var(--color-muted);font-weight:600;">[tool]</span> The weather in Tokyo is sunny</div></div></details>
+                    <details class="detail-section"><summary>Turn-by-Turn Results (1 turns)</summary><div class="node-box"><span class="node-box-title">Turn 0</span><p><strong>User:</strong> What&#x27;s the weather in Tokyo?</p><p><strong>Agent:</strong> The weather in Tokyo is sunny.</p><br/><span style="color:var(--color-muted);font-size:0.75rem;">tool_calls: 1</span><br/><span style="color:var(--color-muted);font-size:0.75rem;">nodes: __start__ → MAIN → MAIN</span></div></details>
+                    <div class="criterion-list">
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">response_match_score</span><span class="criterion-score">1.00 / 0.4</span></div><div class="criterion-reason">The actual response is identical to the expected response, with only a period added at the end, which does not change the semantic meaning or information conveyed.</div><div style="margin-left:1.5rem;margin-top:0.25rem;"><span style="color:var(--color-muted);font-size:0.75rem;"><strong>samples</strong>: 3</span><br/><span style="color:var(--color-muted);font-size:0.75rem;"><strong>individual_scores</strong>: [1.0, 1.0, 1.0]</span><br/><span style="color:var(--color-muted);font-size:0.75rem;"><strong>reasonings</strong>: [&#x27;The actual response is identical to the expected response, with the only difference being a period at the end, which does not alter the semantic meaning or information conveyed.&#x27;, &#x27;The actual response is identical to the expected response, with only a period added at the end, which does not change the semantic meaning or information conveyed.&#x27;, &#x27;The actual response is identical to the expected response, with only a period added at the end, which does not change the semantic meaning or information conveyed.&#x27;]</span><br/><span style="color:var(--color-muted);font-size:0.75rem;"><strong>judge_model</strong>: gemini/gemini-2.5-flash</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✓</span><span class="criterion-name">tool_name_match_score</span><span class="criterion-score">1.00 / 1.0</span></div><div style="margin-left:1.5rem;margin-top:0.25rem;"><span style="color:var(--color-muted);font-size:0.75rem;"><strong>expected_names</strong>: [&#x27;get_weather&#x27;]</span><br/><span style="color:var(--color-muted);font-size:0.75rem;"><strong>actual_names</strong>: [&#x27;get_weather&#x27;]</span></div>
+                        <div class="criterion-item"><span class="criterion-icon">✗</span><span class="criterion-name">tool_trajectory_avg_score</span><span class="criterion-score">0.00 / 1.0</span></div><div class="criterion-reason">Matched 0% of expected tools. Expected [&#x27;get_weather&#x27;], got [&#x27;get_weather&#x27;].</div><div style="margin-left:1.5rem;margin-top:0.25rem;"><span style="color:var(--color-muted);font-size:0.75rem;"><strong>actual_trajectory</strong>: [{&#x27;name&#x27;: &#x27;get_weather&#x27;, &#x27;args&#x27;: {&#x27;location&#x27;: &#x27;Tokyo&#x27;}, &#x27;call_id&#x27;: &#x27;call_59515a1fb72c461db7af1ee62f93__thought__CsMCAb4+9vv0+IHgUbKwfG1HQ1VGaKjUpCnZTBIaWYxkdkPWGHOVX49RT0QG1tcLtlk/vtpwyTxHqWmlEDKL169bDRY+hvvzKyN3LuzChumbBjpDXdQ0pNIxsPTP7e00qJOX3PTi0KuQGHxtG/b9Bf+9K9P7smNH2qpHelVjYUf8mdiOK6m0pQSvWrsBsWxoVPQCvbIuEMoDC2HZtRGj9bRGvizTgvtXtHdXuUPgLhVFOefWshZb7nTQF1JgyfxK8sIR7TeRZkZQBNzDwnjJ0BvDudMFVu0sCZpmAP5APCYIfEnmF+DdW8Nhq+Mgvn+eU4QulC9z5uqiUPlONdiHrv23dyr58hDHQEDmiEtN081VrrY6JJ0NVvp/TmsKml7ybcpQib5LrBfOqgvYgCW5zVAf3ZvWgVIeFjcj99AcSMx5wvonSec=&#x27;, &#x27;result&#x27;: &#x27;The weather in Tokyo is sunny&#x27;}]</span><br/><span style="color:var(--color-muted);font-size:0.75rem;"><strong>expected_trajectory</strong>: [{&#x27;name&#x27;: &#x27;get_weather&#x27;, &#x27;args&#x27;: {}, &#x27;call_id&#x27;: None, &#x27;result&#x27;: None}]</span><br/><span style="color:var(--color-muted);font-size:0.75rem;"><strong>match_type</strong>: IN_ORDER</span><br/><span style="color:var(--color-muted);font-size:0.75rem;"><strong>check_args</strong>: True</span></div>
+                    </div>
+
+                </div>
+            </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>Generated by Agentflow Evaluation Framework</p>
+        </footer>
+    </div>
+
+    <script>
+        // Toggle case details
+        document.querySelectorAll('.case-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('expanded');
+            });
+        });
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.case-item').forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = item.dataset.status === filter ? '' : 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

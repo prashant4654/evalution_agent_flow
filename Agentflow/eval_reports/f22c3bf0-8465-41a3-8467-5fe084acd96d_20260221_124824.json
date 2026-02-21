@@ -1,0 +1,346 @@
+{
+  "eval_set_id": "f22c3bf0-8465-41a3-8467-5fe084acd96d",
+  "eval_set_name": "quick_tests",
+  "results": [
+    {
+      "eval_id": "test_1",
+      "name": "",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 0.9,
+          "passed": true,
+          "threshold": 0.2,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              0.9,
+              0.9,
+              0.9
+            ],
+            "reasonings": [
+              "The actual response includes the expected greeting ('Hello' is semantically equivalent to 'Hi') and adds a helpful follow-up question. The core meaning of a greeting is perfectly preserved, with additional relevant information provided.",
+              "The ACTUAL response includes the core greeting ('Hello!' is semantically equivalent to 'Hi') and preserves the initial intent. The additional phrase 'How can I help you today?' adds more information but does not contradict or diminish the original greeting, thus maintaining the core meaning while expanding on it.",
+              "The actual response includes a greeting ('Hello!') that is semantically equivalent to the expected greeting ('Hi'), perfectly preserving the core meaning. However, it also adds a functional phrase ('How can I help you today?') which conveys additional information not present in the expected response. While the core intent is met, the extra information prevents a perfect 1.0 score for conveying *only* the same meaning and information."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response includes a greeting ('Hello!') that is semantically equivalent to the expected greeting ('Hi'), perfectly preserving the core meaning. However, it also adds a functional phrase ('How can I help you today?') which conveys additional information not present in the expected response. While the core intent is met, the extra information prevents a perfect 1.0 score for conveying *only* the same meaning and information."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658278.382039,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658279.5986829,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [],
+      "actual_response": "Hello! How can I help you today?",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Hello"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Hello"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658278.382039
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Hello"
+            }
+          ],
+          "response_text": "Hello! How can I help you today?",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658279.5986829
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN"
+      ],
+      "duration_seconds": 18.046397924423218,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Hello",
+          "agent_response": "Hello! How can I help you today?",
+          "tool_calls": [],
+          "node_visits": [
+            "__start__",
+            "MAIN"
+          ],
+          "trajectory_steps": 2
+        }
+      ]
+    },
+    {
+      "eval_id": "test_2",
+      "name": "",
+      "passed": true,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.2,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response provides the exact same core information ('sunny') as the expected response, just with additional context that doesn't alter the meaning. It is a perfect semantic match.",
+              "The actual response fully conveys that the weather is sunny, which is the core information in the expected response. The additional words in the actual response provide context that was implied by the question but do not change the meaning.",
+              "The actual response conveys the exact same core information ('sunny') as the expected response. The additional phrasing ('The weather in Berlin is') provides context that is already implied by the question and does not alter the semantic meaning or add new, contradictory information."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response conveys the exact same core information ('sunny') as the expected response. The additional phrasing ('The weather in Berlin is') provides context that is already implied by the question and does not alter the semantic meaning or add new, contradictory information."
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658296.429743,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658297.506468,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Berlin"
+          },
+          "timestamp": 1771658297.508685,
+          "metadata": {
+            "tool_call_id": "call_2e831b543bb64ce29807d15508f1__thought__CuEBAb4+9vtfaiG0GLGJXYWJS2f2ouZpfkv3ruDkeILkuizdZgbShDiHbu57SCTwMMWimEE7xeNrwVCRqJ6X2rPDo4ineG0FX1/g9HPm19qQnjXRrECtcsJfc+1ysGCmClOTa9GZpSXAtJ7eVQhoY82Ke0g1yLrTeA2qiXxbmk6MwGrmPDMzW66mXQaWASpHsd8hl2U2htGFjDE6efFaS3vHtKFVDIi7vkXgmcCP59K692oq4TQUk+qCjtmgN6CprWt4AbTNOamv3w/QqB0WE86IxIzLLDY9SkG94wm8r3HQIs1M"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658298.4957728,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Berlin"
+          },
+          "call_id": "call_2e831b543bb64ce29807d15508f1__thought__CuEBAb4+9vtfaiG0GLGJXYWJS2f2ouZpfkv3ruDkeILkuizdZgbShDiHbu57SCTwMMWimEE7xeNrwVCRqJ6X2rPDo4ineG0FX1/g9HPm19qQnjXRrECtcsJfc+1ysGCmClOTa9GZpSXAtJ7eVQhoY82Ke0g1yLrTeA2qiXxbmk6MwGrmPDMzW66mXQaWASpHsd8hl2U2htGFjDE6efFaS3vHtKFVDIi7vkXgmcCP59K692oq4TQUk+qCjtmgN6CprWt4AbTNOamv3w/QqB0WE86IxIzLLDY9SkG94wm8r3HQIs1M",
+          "result": "The weather in Berlin is sunny"
+        }
+      ],
+      "actual_response": "The weather in Berlin is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Weather in Berlin?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Berlin is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Berlin?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658296.429743
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Berlin?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658297.506468
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Weather in Berlin?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Berlin is sunny"
+            }
+          ],
+          "response_text": "The weather in Berlin is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658298.4957728
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 8.569782972335815,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "Weather in Berlin?",
+          "agent_response": "The weather in Berlin is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "Berlin"
+              },
+              "call_id": "call_2e831b543bb64ce29807d15508f1__thought__CuEBAb4+9vtfaiG0GLGJXYWJS2f2ouZpfkv3ruDkeILkuizdZgbShDiHbu57SCTwMMWimEE7xeNrwVCRqJ6X2rPDo4ineG0FX1/g9HPm19qQnjXRrECtcsJfc+1ysGCmClOTa9GZpSXAtJ7eVQhoY82Ke0g1yLrTeA2qiXxbmk6MwGrmPDMzW66mXQaWASpHsd8hl2U2htGFjDE6efFaS3vHtKFVDIi7vkXgmcCP59K692oq4TQUk+qCjtmgN6CprWt4AbTNOamv3w/QqB0WE86IxIzLLDY9SkG94wm8r3HQIs1M",
+              "result": "The weather in Berlin is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 2,
+    "passed_cases": 2,
+    "failed_cases": 0,
+    "error_cases": 0,
+    "pass_rate": 1.0,
+    "avg_duration_seconds": 13.308090448379517,
+    "total_duration_seconds": 26.616180896759033,
+    "criterion_stats": {
+      "response_match_score": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "avg_score": 0.95,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "response_match_score": {
+        "threshold": 0.2,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658304.997765,
+  "metadata": {}
+}

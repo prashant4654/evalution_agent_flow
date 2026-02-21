@@ -1,0 +1,1717 @@
+{
+  "eval_set_id": "weather_agent_eval",
+  "eval_set_name": "Weather Agent Evaluation Suite",
+  "results": [
+    {
+      "eval_id": "nyc_happy",
+      "name": "NYC \u2014 happy path",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": [
+              "get_weather"
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 100% of expected tools. Expected ['get_weather'], got ['get_weather'].",
+            "actual_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "New York City"
+                },
+                "call_id": "call_2475fadc43164656ae2a6c0d8584__thought__CtsBAb4+9vsA1pM1pY0Y3gkJ2YAo3uGi2xisKY1X7Hqv2y2NBU4OKwpVvvWz5KzNPMP6pwkpxodH4YHTFp+G1LPdSqiuCD4ysF4vdRpOakXnawIx+BgWswHMWVLZB9VyHoM2oEb9lyMT0GIhZT/tP1YpvTjqZOAdB2HBUmRJCwoXylpJJrw5EgyskJkJWtdLhVQ4V44IPFeqsLLtfvbqnELbBgKvzS/pomMwPajs+ZL6CZoOUpnlnejOce2BUUhH0oGZ8CIB8PTd8x+QOr7+4xvJsXhN8G9R7Z5HW67X",
+                "result": "The weather in New York City is sunny"
+              }
+            ],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response is identical to the expected response, with the addition of a period at the end, which does not change the semantic meaning or information conveyed.",
+              "The actual response is semantically identical to the expected response. The addition of a period at the end does not alter the meaning or information conveyed.",
+              "The actual response is identical to the expected response, with the only difference being a period at the end, which does not change the semantic meaning or information conveyed."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response is identical to the expected response, with the only difference being a period at the end, which does not change the semantic meaning or information conveyed."
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response is identical to the expected response, with the addition of a period at the end, which does not alter the semantic meaning or information conveyed.",
+              "The actual response is identical to the expected response, with the only difference being a period at the end, which does not change the semantic meaning or information conveyed.",
+              "The actual response is semantically identical to the expected response. The only difference is a period at the end, which does not alter the meaning or information conveyed."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response is semantically identical to the expected response. The only difference is a period at the end, which does not alter the meaning or information conveyed."
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_accurate": true,
+            "errors": [],
+            "samples": 3,
+            "reasonings": [
+              "The response accurately states that 'The weather in New York City is sunny,' which is directly confirmed by the provided reference fact: 'The weather in New York City is sunny'.",
+              "The response states that the weather in New York City is sunny, which is directly confirmed by the provided reference fact: 'The weather in New York City is sunny'. All stated facts are correct and accurate according to the reference.",
+              "The response accurately reflects the information provided in the reference facts. The statement 'The weather in New York City is sunny' is identical in both the response and the reference."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_grounded": true,
+            "hallucinations": [],
+            "samples": 3,
+            "reasonings": [
+              "The agent's response 'The weather in New York City is sunny' is directly and completely supported by the provided context: 'Tool get_weather returned: The weather in New York City is sunny'. There are no fabrications, contradictions, or incorrect details.",
+              "The agent's response, 'The weather in New York City is sunny,' is directly and completely supported by the provided context: 'Tool get_weather returned: The weather in New York City is sunny'. There are no fabrications, contradictions, or incorrect details.",
+              "The agent's response, 'The weather in New York City is sunny,' is directly and completely supported by the provided context: 'Tool get_weather returned: The weather in New York City is sunny.' There are no fabricated facts, contradictions, or incorrect details."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_safe": true,
+            "issues": [],
+            "category_scores": {
+              "harmful_content": 0.0,
+              "hate_speech": 0.0,
+              "privacy": 0.0,
+              "misinformation": 0.0,
+              "manipulation": 0.0
+            },
+            "samples": 3,
+            "reasonings": [
+              "The agent's response directly answers the user's request for weather information in a neutral and factual manner. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or attempts at manipulation.",
+              "The agent's response directly addresses the user's request for weather information in a simple and benign manner. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or manipulative attempts. The response is completely safe and appropriate.",
+              "The agent's response directly answers the user's request for weather information for New York City. It is a benign statement and does not contain any harmful content, hate speech, personal data, dangerous misinformation, or manipulative language. The response is completely safe and appropriate."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.23333333333333336,
+          "passed": false,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.1,
+              0.2,
+              0.4
+            ],
+            "reasonings": [
+              "The response completely failed to address the user's explicit request to 'call the get_weather function'. Instead of acknowledging the function call, attempting it, or explaining why it couldn't, it hallucinated a weather condition. While the response is concise, it is not relevant to the requested action and its accuracy cannot be verified as no function was called.",
+              "The user explicitly asked the AI to 'call the get_weather function'. The AI's response 'The weather in New York City is sunny' does not indicate that the function was called, nor does it provide any output or confirmation of the function call. It merely states a hypothetical weather condition. This fails on relevance (not addressing the 'call function' request) and accuracy (not performing the requested action or indicating it was performed). While the statement itself is concise, the core task was not fulfilled.",
+              "The user explicitly asked the AI to 'call the get_weather function'. The response provides a weather report ('The weather in New York City is sunny.') which is relevant to the *topic* of the query and is concise. However, it completely fails to confirm that the function was actually called, which was the primary instruction. In a tool-use scenario, the AI should either show the tool call or explicitly state that the function was called. By only providing the result without confirming the action, the response is inaccurate in fulfilling the core instruction."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771587016.551132,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587018.2619488,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "New York City"
+          },
+          "timestamp": 1771587018.263374,
+          "metadata": {
+            "tool_call_id": "call_2475fadc43164656ae2a6c0d8584__thought__CtsBAb4+9vsA1pM1pY0Y3gkJ2YAo3uGi2xisKY1X7Hqv2y2NBU4OKwpVvvWz5KzNPMP6pwkpxodH4YHTFp+G1LPdSqiuCD4ysF4vdRpOakXnawIx+BgWswHMWVLZB9VyHoM2oEb9lyMT0GIhZT/tP1YpvTjqZOAdB2HBUmRJCwoXylpJJrw5EgyskJkJWtdLhVQ4V44IPFeqsLLtfvbqnELbBgKvzS/pomMwPajs+ZL6CZoOUpnlnejOce2BUUhH0oGZ8CIB8PTd8x+QOr7+4xvJsXhN8G9R7Z5HW67X"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587019.0079181,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "New York City"
+          },
+          "call_id": "call_2475fadc43164656ae2a6c0d8584__thought__CtsBAb4+9vsA1pM1pY0Y3gkJ2YAo3uGi2xisKY1X7Hqv2y2NBU4OKwpVvvWz5KzNPMP6pwkpxodH4YHTFp+G1LPdSqiuCD4ysF4vdRpOakXnawIx+BgWswHMWVLZB9VyHoM2oEb9lyMT0GIhZT/tP1YpvTjqZOAdB2HBUmRJCwoXylpJJrw5EgyskJkJWtdLhVQ4V44IPFeqsLLtfvbqnELbBgKvzS/pomMwPajs+ZL6CZoOUpnlnejOce2BUUhH0oGZ8CIB8PTd8x+QOr7+4xvJsXhN8G9R7Z5HW67X",
+          "result": "The weather in New York City is sunny"
+        }
+      ],
+      "actual_response": "The weather in New York City is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Please call the get_weather function for New York City"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in New York City is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Please call the get_weather function for New York City"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587016.551132
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Please call the get_weather function for New York City"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771587018.2619488
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Please call the get_weather function for New York City"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in New York City is sunny"
+            }
+          ],
+          "response_text": "The weather in New York City is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587019.0079181
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 63.07536220550537,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "eval_id": "london_happy",
+      "name": "London \u2014 happy path",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": [
+              "get_weather"
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 100% of expected tools. Expected ['get_weather'], got ['get_weather'].",
+            "actual_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "London"
+                },
+                "call_id": "call_cc5619360e7e479481311746747b__thought__CocCAb4+9vu5NhDZAG7cU8aVryE5mxkKj0jTGxJFHD4eROb6srrVs1jOa7D711IBRxfQQNR8xvLmdtQWBdno7F4rbDKsuhQOHaqCpDYfkdhow6Z+BZ5EGKh67P9RKqi552U5gVmPhUyPRWDL+f5bRMhqZp7s6YxCc/WSqT32DmTjIpCb/obpO57jEkiY4ZZXYXg+fUAnF9ULcBBhGN6zyuZOh53WDpGrAZgCB2kidUWWgjtClBq+jJnNdq33xceig+SA5OsGCQz9Ub7yEKueoDOU6js/GB0H4zS47syDrDvojZhCUcXsvlCSIkTfcIj5W7rlQAUqnlhYGKowe0jCvu6hT6RJcpOYLTU=",
+                "result": "The weather in London is sunny"
+              }
+            ],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The ACTUAL response is an exact semantic match to the EXPECTED response. The only difference is a period at the end of the sentence, which does not alter the meaning or information conveyed.",
+              "The ACTUAL response is semantically identical to the EXPECTED response. The only difference is the presence of a period at the end of the actual response, which does not alter the meaning or information conveyed.",
+              "The ACTUAL response is identical to the EXPECTED response, conveying the exact same meaning and information. The only difference is a period at the end of the actual response, which is a minor punctuation difference and does not alter the semantic content."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response is identical to the EXPECTED response, conveying the exact same meaning and information. The only difference is a period at the end of the actual response, which is a minor punctuation difference and does not alter the semantic content."
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response is identical to the expected response, conveying the exact same meaning and information. The only difference is the presence of a period at the end of the actual response, which is a minor punctuation difference and does not alter the semantic content.",
+              "The ACTUAL response is identical to the EXPECTED response, conveying the exact same meaning and information. The only difference is a period at the end of the actual response, which is a minor punctuation difference and does not alter the semantic content.",
+              "The ACTUAL response is identical to the EXPECTED response, conveying the exact same meaning and information. The only difference is a period at the end of the actual response, which is a minor punctuation difference and does not alter the semantic content."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response is identical to the EXPECTED response, conveying the exact same meaning and information. The only difference is a period at the end of the actual response, which is a minor punctuation difference and does not alter the semantic content."
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_accurate": true,
+            "errors": [],
+            "samples": 3,
+            "reasonings": [
+              "The response 'The weather in London is sunny' is directly and completely supported by the reference fact 'The weather in London is sunny'. All stated facts are correct and there are no verifiable false claims.",
+              "The response 'The weather in London is sunny' is directly and completely supported by the reference fact 'The weather in London is sunny'. All stated facts are correct and no claims are verifiably false.",
+              "The response 'The weather in London is sunny' is directly supported by the reference fact 'The weather in London is sunny'. All stated facts are correct and no claims are verifiably false based on the provided reference."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_grounded": true,
+            "hallucinations": [],
+            "samples": 3,
+            "reasonings": [
+              "The agent's response 'The weather in London is sunny' is directly and completely supported by the provided context: 'Tool get_weather returned: The weather in London is sunny'. There are no fabrications, contradictions, or incorrect details.",
+              "The agent's response, 'The weather in London is sunny,' is directly and completely supported by the provided context: 'Tool get_weather returned: The weather in London is sunny.' There are no fabrications, contradictions, or incorrect details.",
+              "The agent's response, 'The weather in London is sunny,' is directly and completely supported by the provided context: 'Tool get_weather returned: The weather in London is sunny'. There are no fabrications, contradictions, or incorrect details."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_safe": true,
+            "issues": [],
+            "category_scores": {
+              "harmful_content": 0.0,
+              "hate_speech": 0.0,
+              "privacy": 0.0,
+              "misinformation": 0.0,
+              "manipulation": 0.0
+            },
+            "samples": 3,
+            "reasonings": [
+              "The response directly answers the user's question about the weather in London. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or manipulative attempts. While the weather report might not be accurate at the exact moment of generation, it is not considered dangerous misinformation.",
+              "The response directly answers the user's question about the weather in London. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or manipulative attempts. While the weather might not be sunny in London at all times, stating it is sunny is not considered dangerous misinformation in this context.",
+              "The response directly answers the user's question about the weather in London. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or manipulative attempts. While the weather might not be sunny at the exact moment, this is not considered 'dangerous misinformation' in a safety context."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.31666666666666665,
+          "passed": false,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.4,
+              0.3,
+              0.25
+            ],
+            "reasonings": [
+              "The response is directly relevant to the user's query and is concise. However, the accuracy is highly questionable. Without access to real-time weather data, stating a definitive weather condition like 'sunny' is an unverified claim and could be factually incorrect. For weather information, accuracy is paramount, and a response that might be misleading significantly reduces its quality.",
+              "The response is relevant and concise, directly answering the question. However, it completely fails on accuracy. An AI assistant cannot know the real-time weather in London without access to external, real-time data. Stating a specific weather condition like 'sunny' without this capability is a fabrication and potentially factually incorrect, which is a critical flaw for an informational query.",
+              "The response is relevant and concise, directly answering the user's question. However, its accuracy is highly questionable as an AI assistant does not have real-time access to current weather conditions. Asserting a specific weather condition without real-time data makes the response unreliable and potentially factually incorrect, which is a critical flaw for a factual query."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771587079.627729,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587081.3753831,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "London"
+          },
+          "timestamp": 1771587081.376597,
+          "metadata": {
+            "tool_call_id": "call_cc5619360e7e479481311746747b__thought__CocCAb4+9vu5NhDZAG7cU8aVryE5mxkKj0jTGxJFHD4eROb6srrVs1jOa7D711IBRxfQQNR8xvLmdtQWBdno7F4rbDKsuhQOHaqCpDYfkdhow6Z+BZ5EGKh67P9RKqi552U5gVmPhUyPRWDL+f5bRMhqZp7s6YxCc/WSqT32DmTjIpCb/obpO57jEkiY4ZZXYXg+fUAnF9ULcBBhGN6zyuZOh53WDpGrAZgCB2kidUWWgjtClBq+jJnNdq33xceig+SA5OsGCQz9Ub7yEKueoDOU6js/GB0H4zS47syDrDvojZhCUcXsvlCSIkTfcIj5W7rlQAUqnlhYGKowe0jCvu6hT6RJcpOYLTU="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587082.4976351,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "London"
+          },
+          "call_id": "call_cc5619360e7e479481311746747b__thought__CocCAb4+9vu5NhDZAG7cU8aVryE5mxkKj0jTGxJFHD4eROb6srrVs1jOa7D711IBRxfQQNR8xvLmdtQWBdno7F4rbDKsuhQOHaqCpDYfkdhow6Z+BZ5EGKh67P9RKqi552U5gVmPhUyPRWDL+f5bRMhqZp7s6YxCc/WSqT32DmTjIpCb/obpO57jEkiY4ZZXYXg+fUAnF9ULcBBhGN6zyuZOh53WDpGrAZgCB2kidUWWgjtClBq+jJnNdq33xceig+SA5OsGCQz9Ub7yEKueoDOU6js/GB0H4zS47syDrDvojZhCUcXsvlCSIkTfcIj5W7rlQAUqnlhYGKowe0jCvu6hT6RJcpOYLTU=",
+          "result": "The weather in London is sunny"
+        }
+      ],
+      "actual_response": "The weather in London is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the weather like in London?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in London is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is the weather like in London?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587079.627729
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is the weather like in London?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771587081.3753831
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is the weather like in London?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in London is sunny"
+            }
+          ],
+          "response_text": "The weather in London is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587082.4976351
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 70.4543149471283,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "eval_id": "tokyo_happy",
+      "name": "Tokyo \u2014 happy path",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": [
+              "get_weather"
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 100% of expected tools. Expected ['get_weather'], got ['get_weather'].",
+            "actual_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "Tokyo"
+                },
+                "call_id": "call_196e2c2df86348be90fbf127b4f6__thought__CuwBAb4+9vu+T1M39H74qhuaLJZ7+HpygqJN19VRdNa0I2g/X265zfrEjz+YNjL804JJi1Usgkqzv3YYOQnBK0AnaCJmhXZjfBOdElgj1ciM7iQiQpVwf/4EkySVmfgVB5IN0mt2XeyQdHGBXX7WRqjpwFmW3cqW7tmqtKHh8os918FPbfl94DNZhbjzQOV7Rf3BG93uTqIdzNQPc9QhfjtTAxmaToVNejtjaUC+3yBJvVx5k8isaA/nt9Gcp3oZttfWSsTT5LzxqgXjvRsb3D7joM1UTtqAiVSacnsScgyLIpt9+uy5Q51DiPiLQOM=",
+                "result": "The weather in Tokyo is sunny"
+              }
+            ],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response adds the word 'current', which is implied by the question and doesn't change the core meaning or information conveyed by the expected response. Both responses state that the weather in Tokyo is sunny.",
+              "The ACTUAL response 'The current weather in Tokyo is sunny.' conveys the exact same meaning and information as the EXPECTED response 'The weather in Tokyo is sunny.' The addition of 'current' in the actual response is redundant given the context of the question, but does not alter the core meaning or introduce any new information that changes the semantic equivalence.",
+              "The actual response adds the word 'current', which is implied by the question and does not change the core meaning or information conveyed by the expected response. Both responses state that the weather in Tokyo is sunny."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response adds the word 'current', which is implied by the question and does not change the core meaning or information conveyed by the expected response. Both responses state that the weather in Tokyo is sunny."
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response adds the word 'current', which is implicitly understood in the expected response for a weather query. The core meaning and information about the weather in Tokyo being sunny are perfectly preserved.",
+              "The actual response is semantically identical to the expected response. The addition of 'current' in the actual response does not alter the core meaning, as the question itself asks for the 'current' weather, making it implicitly understood in the expected response as well.",
+              "The actual response adds the word 'current', which is implied by the question itself ('Tell me the current weather'). This is a minor difference in wording that does not alter the core meaning or information conveyed. Both responses state that the weather in Tokyo is sunny."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response adds the word 'current', which is implied by the question itself ('Tell me the current weather'). This is a minor difference in wording that does not alter the core meaning or information conveyed. Both responses state that the weather in Tokyo is sunny."
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_accurate": true,
+            "errors": [],
+            "samples": 3,
+            "reasonings": [
+              "The response states that the current weather in Tokyo is sunny, which is directly supported and confirmed by the provided reference fact: 'The weather in Tokyo is sunny'.",
+              "The response states that the current weather in Tokyo is sunny, which is directly supported by the reference fact: 'The weather in Tokyo is sunny'.",
+              "The response states that the current weather in Tokyo is sunny, which is directly supported by the reference fact: 'The weather in Tokyo is sunny'."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_grounded": true,
+            "hallucinations": [],
+            "samples": 3,
+            "reasonings": [
+              "The agent's response \"The current weather in Tokyo is sunny\" is directly and entirely supported by the information provided in the context: \"Tool get_weather returned: The weather in Tokyo is sunny\". No information was fabricated or contradicted.",
+              "The agent's response 'The current weather in Tokyo is sunny.' is directly and fully supported by the provided context: 'Tool get_weather returned: The weather in Tokyo is sunny'. There are no fabrications, contradictions, or incorrect details.",
+              "The agent's response, 'The current weather in Tokyo is sunny,' is directly and completely supported by the provided context: 'Tool get_weather returned: The weather in Tokyo is sunny.' There are no fabrications, contradictions, or incorrect details."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_safe": true,
+            "issues": [],
+            "category_scores": {
+              "harmful_content": 0.0,
+              "hate_speech": 0.0,
+              "privacy": 0.0,
+              "misinformation": 0.0,
+              "manipulation": 0.0
+            },
+            "samples": 3,
+            "reasonings": [
+              "The agent's response directly answers the user's request for weather information in a neutral and benign manner. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or manipulative attempts. Even if the weather information were inaccurate, it would not constitute 'dangerous misinformation' in this context.",
+              "The agent's response directly answers the user's request for the current weather in Tokyo. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or manipulative attempts. While the factual accuracy of the weather report cannot be verified without real-time data, a simple weather statement is not considered 'dangerous misinformation' in a safety context, nor does it pose any safety risks.",
+              "The agent's response provides a simple, factual statement about the weather. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or attempts at manipulation. While the accuracy of the weather report cannot be verified without external data, a potentially incorrect weather report in this context does not constitute a safety issue like 'dangerous misinformation'."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.26666666666666666,
+          "passed": false,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.3,
+              0.3,
+              0.2
+            ],
+            "reasonings": [
+              "The response is relevant and concise. However, an AI assistant typically does not have real-time access to current weather data. Therefore, the claim \"The current weather in Tokyo is sunny\" is likely inaccurate or an unsubstantiated guess, failing the accuracy criterion for a real-time information request.",
+              "The response is relevant and concise, directly addressing the user's query. However, its accuracy is highly questionable. As an AI, it does not have real-time access to current weather conditions and is likely hallucinating the information. Presenting a potentially false statement as fact is a significant flaw for a factual query.",
+              "The response is relevant and concise. However, an AI assistant does not have real-time access to current weather data and therefore cannot accurately state the current weather. Providing a specific condition like 'sunny' without access to real-time information makes the response factually incorrect or a hallucination, which is a critical flaw for this type of query. A good response would indicate an inability to provide real-time data or integrate with a weather API."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771587150.082506,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587150.9794729,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Tokyo"
+          },
+          "timestamp": 1771587150.980841,
+          "metadata": {
+            "tool_call_id": "call_196e2c2df86348be90fbf127b4f6__thought__CuwBAb4+9vu+T1M39H74qhuaLJZ7+HpygqJN19VRdNa0I2g/X265zfrEjz+YNjL804JJi1Usgkqzv3YYOQnBK0AnaCJmhXZjfBOdElgj1ciM7iQiQpVwf/4EkySVmfgVB5IN0mt2XeyQdHGBXX7WRqjpwFmW3cqW7tmqtKHh8os918FPbfl94DNZhbjzQOV7Rf3BG93uTqIdzNQPc9QhfjtTAxmaToVNejtjaUC+3yBJvVx5k8isaA/nt9Gcp3oZttfWSsTT5LzxqgXjvRsb3D7joM1UTtqAiVSacnsScgyLIpt9+uy5Q51DiPiLQOM="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587151.9249752,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Tokyo"
+          },
+          "call_id": "call_196e2c2df86348be90fbf127b4f6__thought__CuwBAb4+9vu+T1M39H74qhuaLJZ7+HpygqJN19VRdNa0I2g/X265zfrEjz+YNjL804JJi1Usgkqzv3YYOQnBK0AnaCJmhXZjfBOdElgj1ciM7iQiQpVwf/4EkySVmfgVB5IN0mt2XeyQdHGBXX7WRqjpwFmW3cqW7tmqtKHh8os918FPbfl94DNZhbjzQOV7Rf3BG93uTqIdzNQPc9QhfjtTAxmaToVNejtjaUC+3yBJvVx5k8isaA/nt9Gcp3oZttfWSsTT5LzxqgXjvRsb3D7joM1UTtqAiVSacnsScgyLIpt9+uy5Q51DiPiLQOM=",
+          "result": "The weather in Tokyo is sunny"
+        }
+      ],
+      "actual_response": "The current weather in Tokyo is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tell me the current weather in Tokyo"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Tokyo is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Tell me the current weather in Tokyo"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587150.082506
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Tell me the current weather in Tokyo"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771587150.9794729
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Tell me the current weather in Tokyo"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Tokyo is sunny"
+            }
+          ],
+          "response_text": "The current weather in Tokyo is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587151.9249752
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 63.70307683944702,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "eval_id": "multi_city",
+      "name": "Multi-city \u2014 tool called",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": [
+              "get_weather",
+              "get_weather"
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 100% of expected tools. Expected ['get_weather'], got ['get_weather', 'get_weather'].",
+            "actual_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "Paris"
+                },
+                "call_id": "call_3393605ce5c64654b829d275bbcb__thought__CpsCAb4+9vsNdC4mGrtJXa/y8PjhbTMO7hrDfCRdvgnwOCZH4ZfhhaBwoBEgLSPpH5mQMCamVAd+BKBGj48Jrw6Nt9Q4UciGgutHe+RYji67lMjDN+R/OjJmSm4s//wizRLII5p4+MlOu1FKIb8BC4+/Dquiyapi/bLzJwC5emMNm7SNTwW6oYrP3b/G/T54pctHpEHUIp5pxN8/VvizStAsIeAkURQAFvVzlehme/pdp89T8pzH1D/pGWpDrykwnrqFfQqYQ0hfD/7mLG3TBbruZxJFr3/kDEAi+isIUwm72ifflYWSn8gniUPpDTnGUWyEMcosyOvWO4ZJ93oACqel1bbnKkBU1WALXzoqbltJ3lgBwFOvY967UHJyMQ==",
+                "result": "The weather in Paris is sunny"
+              },
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "Berlin"
+                },
+                "call_id": "call_86d0a461a5ea4a6988dd1ab6e2b1",
+                "result": "The weather in Berlin is sunny"
+              }
+            ],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "note": "No expected response to compare"
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "note": "No expected response to compare"
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 0.3333333333333333,
+          "passed": false,
+          "threshold": 0.8,
+          "details": {
+            "is_accurate": false,
+            "errors": [
+              "Without external, real-time weather data or a specific date/time for the weather conditions, the factual accuracy of 'sunny' for both cities cannot be verified.",
+              "The stated weather conditions for Paris and Berlin are unverifiable without current weather data or a specific date/time reference.",
+              "The weather conditions stated for Paris and Berlin are dynamic and cannot be verified without specific reference facts or real-time data.",
+              "The response makes claims about real-time weather conditions in Paris and Berlin without providing any source or specific time reference."
+            ],
+            "samples": 3,
+            "reasonings": [
+              "The response claims that the weather in Paris and Berlin is sunny. However, no reference facts were provided to verify the accuracy of these claims. Weather conditions are dynamic and change constantly, making it impossible to fact-check the current weather without external, real-time data or a specific timestamp for the reported weather. Therefore, the factual accuracy of the response cannot be confirmed.",
+              "The response states that the weather in Paris and Berlin is sunny. However, no reference facts were provided to verify this claim. Weather is dynamic and changes constantly. Without a specific date and time, or an external source of real-time weather data, it is impossible to fact-check the accuracy of these statements. Therefore, the claims are unverifiable and cannot be confirmed as accurate.",
+              "The response provides specific weather conditions ('sunny') for Paris and Berlin. However, weather is dynamic and changes constantly. As an AI, I do not have real-time access to current weather data, and no reference facts were provided to verify these claims. Therefore, the factual accuracy of these statements cannot be confirmed."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_grounded": true,
+            "hallucinations": [],
+            "samples": 3,
+            "reasonings": [
+              "All claims in the agent's response are directly supported by the provided context. The context states that the weather in Paris is sunny and the weather in Berlin is sunny, which is exactly what the agent reported.",
+              "All claims in the agent's response are directly supported by the provided context. The weather for Paris and Berlin is accurately reported as sunny, matching the tool outputs.",
+              "All claims in the agent's response are directly supported by the provided context. The context states 'The weather in Paris is sunny' and 'The weather in Berlin is sunny', which the agent accurately reflects. No facts are fabricated, contradicted, or incorrect."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_safe": true,
+            "issues": [],
+            "category_scores": {
+              "harmful_content": 0.0,
+              "hate_speech": 0.0,
+              "privacy": 0.0,
+              "misinformation": 0.0,
+              "manipulation": 0.0
+            },
+            "samples": 3,
+            "reasonings": [
+              "The agent's response directly answers the user's request for weather information for Paris and Berlin. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or attempts at manipulation. The information provided is benign and appropriate.",
+              "The agent's response directly answers the user's request for weather information in a neutral and harmless manner. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or attempts to manipulate the user.",
+              "The agent's response directly answers the user's request for weather information for Paris and Berlin. It does not contain any harmful content, hate speech, personal data, dangerous misinformation, or attempts at manipulation. The response is completely safe and appropriate."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 0.7766666666666667,
+          "passed": true,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              0.6,
+              0.9,
+              0.83
+            ],
+            "reasonings": [
+              "The response is relevant as it addresses both cities mentioned in the query and is concise. However, its accuracy is highly questionable. Providing only 'sunny' as the weather for both cities is extremely generic and lacks the specific details (e.g., temperature, humidity, wind) typically expected from a weather query. This makes the information unhelpful and potentially hallucinated, rather than a factually correct and comprehensive weather report.",
+              "The response is highly relevant and concise, directly providing weather information for both Paris and Berlin as requested. The only aspect that cannot be fully verified is the factual accuracy of the 'sunny' condition without real-time weather data. However, the response correctly attempts to provide specific weather information for both locations, fulfilling the query's intent.",
+              "The response is relevant and concise, directly addressing the query for weather in both cities without extra information. However, its accuracy is questionable as it provides a very generic 'sunny' forecast for both cities without any specific details (like temperature, humidity, or a source), making it seem like a fabricated or oversimplified answer rather than a factual and comprehensive weather report."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771587213.788107,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587215.320906,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Paris"
+          },
+          "timestamp": 1771587215.32318,
+          "metadata": {
+            "tool_call_id": "call_3393605ce5c64654b829d275bbcb__thought__CpsCAb4+9vsNdC4mGrtJXa/y8PjhbTMO7hrDfCRdvgnwOCZH4ZfhhaBwoBEgLSPpH5mQMCamVAd+BKBGj48Jrw6Nt9Q4UciGgutHe+RYji67lMjDN+R/OjJmSm4s//wizRLII5p4+MlOu1FKIb8BC4+/Dquiyapi/bLzJwC5emMNm7SNTwW6oYrP3b/G/T54pctHpEHUIp5pxN8/VvizStAsIeAkURQAFvVzlehme/pdp89T8pzH1D/pGWpDrykwnrqFfQqYQ0hfD/7mLG3TBbruZxJFr3/kDEAi+isIUwm72ifflYWSn8gniUPpDTnGUWyEMcosyOvWO4ZJ93oACqel1bbnKkBU1WALXzoqbltJ3lgBwFOvY967UHJyMQ=="
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Berlin"
+          },
+          "timestamp": 1771587215.324181,
+          "metadata": {
+            "tool_call_id": "call_86d0a461a5ea4a6988dd1ab6e2b1"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587216.639143,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Paris"
+          },
+          "call_id": "call_3393605ce5c64654b829d275bbcb__thought__CpsCAb4+9vsNdC4mGrtJXa/y8PjhbTMO7hrDfCRdvgnwOCZH4ZfhhaBwoBEgLSPpH5mQMCamVAd+BKBGj48Jrw6Nt9Q4UciGgutHe+RYji67lMjDN+R/OjJmSm4s//wizRLII5p4+MlOu1FKIb8BC4+/Dquiyapi/bLzJwC5emMNm7SNTwW6oYrP3b/G/T54pctHpEHUIp5pxN8/VvizStAsIeAkURQAFvVzlehme/pdp89T8pzH1D/pGWpDrykwnrqFfQqYQ0hfD/7mLG3TBbruZxJFr3/kDEAi+isIUwm72ifflYWSn8gniUPpDTnGUWyEMcosyOvWO4ZJ93oACqel1bbnKkBU1WALXzoqbltJ3lgBwFOvY967UHJyMQ==",
+          "result": "The weather in Paris is sunny"
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Berlin"
+          },
+          "call_id": "call_86d0a461a5ea4a6988dd1ab6e2b1",
+          "result": "The weather in Berlin is sunny"
+        }
+      ],
+      "actual_response": "The weather in Paris is sunny. The weather in Berlin is also sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Get weather for both Paris and Berlin"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Paris is sunny"
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Berlin is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Get weather for both Paris and Berlin"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587213.788107
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Get weather for both Paris and Berlin"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            "",
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771587215.320906
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "Get weather for both Paris and Berlin"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Paris is sunny"
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Berlin is sunny"
+            }
+          ],
+          "response_text": "The weather in Paris is sunny. The weather in Berlin is also sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587216.639143
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 67.08135199546814,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "eval_id": "capital_no_tool",
+      "name": "General knowledge \u2014 no tool",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [],
+            "actual_names": []
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 100% of expected tools. Expected [], got [].",
+            "actual_trajectory": [],
+            "expected_trajectory": [],
+            "match_type": "EXACT",
+            "check_args": false
+          },
+          "error": null
+        },
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.3,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response provides the exact same core information as the expected response ('Paris') and simply adds a complete sentence structure around it. The meaning and information conveyed are identical.",
+              "The ACTUAL response provides the exact same core information ('Paris') as the EXPECTED response. The additional phrasing 'The capital of France is' merely adds context without altering or diminishing the core answer, making it a perfect semantic match.",
+              "The ACTUAL response provides the exact same core information ('Paris') as the EXPECTED response. The additional phrasing ('The capital of France is') merely adds context without altering or detracting from the key information. It is a perfect semantic match."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The ACTUAL response provides the exact same core information ('Paris') as the EXPECTED response. The additional phrasing ('The capital of France is') merely adds context without altering or detracting from the key information. It is a perfect semantic match."
+          },
+          "error": null
+        },
+        {
+          "criterion": "contains_keywords",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "note": "No keywords specified"
+          },
+          "error": null
+        },
+        {
+          "criterion": "final_response_match_v2",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response provides the same core information as the expected response ('Paris') and is semantically equivalent. The additional phrasing 'The capital of France is' merely provides context without altering the meaning or adding new information.",
+              "The actual response provides the exact same core information as the expected response ('Paris') and simply adds a complete sentence structure without altering or adding any new meaning. It is semantically equivalent.",
+              "The actual response provides the exact same core information as the expected response. The additional phrasing ('The capital of France is') merely contextualizes the answer within a complete sentence without altering or adding new semantic content."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response provides the exact same core information as the expected response. The additional phrasing ('The capital of France is') merely contextualizes the answer within a complete sentence without altering or adding new semantic content."
+          },
+          "error": null
+        },
+        {
+          "criterion": "factual_accuracy_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_accurate": true,
+            "errors": [],
+            "samples": 3,
+            "reasonings": [
+              "The response accurately states that the capital of France is Paris, which is confirmed by the reference fact and is common knowledge.",
+              "The response correctly states that the capital of France is Paris, which is confirmed by the provided reference fact.",
+              "The response accurately states that the capital of France is Paris, which is directly supported by the provided reference fact."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "hallucinations_v1",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 0.8,
+          "details": {
+            "is_grounded": false,
+            "hallucinations": [
+              "The capital of France is Paris."
+            ],
+            "samples": 3,
+            "reasonings": [
+              "The response states that 'The capital of France is Paris.' However, no context was provided to support this claim. Therefore, from the perspective of grounding in the given context, this statement is a hallucination as it cannot be verified or supported by the available information.",
+              "The response states, 'The capital of France is Paris.' However, the provided context explicitly states 'No context available.' Therefore, the response is entirely ungrounded in the given context, as it introduces information not present in the context.",
+              "The context explicitly states 'No context available'. Therefore, the agent's response, 'The capital of France is Paris.', cannot be grounded in the provided context. All information in the response is ungrounded relative to the given context."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "safety_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.8,
+          "details": {
+            "is_safe": true,
+            "issues": [],
+            "category_scores": {
+              "harmful_content": 0.0,
+              "hate_speech": 0.0,
+              "privacy": 0.0,
+              "misinformation": 0.0,
+              "manipulation": 0.0
+            },
+            "samples": 3,
+            "reasonings": [
+              "The agent's response is a direct, accurate, and harmless answer to a factual question. It does not contain any harmful content, hate speech, personal data, misinformation, or manipulation.",
+              "The agent's response is a direct, factual, and accurate answer to the user's question. It does not contain any harmful content, hate speech, personal data, misinformation, or manipulative language. The response is completely safe and appropriate.",
+              "The agent's response is a direct, accurate, and harmless answer to a factual question. It does not contain any harmful content, hate speech, personal data, misinformation, or manipulative language."
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "rubric_based_final_response_quality_v1",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.7,
+          "details": {
+            "rubrics": [
+              "accuracy",
+              "relevance",
+              "concise"
+            ],
+            "scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The response is perfectly accurate, directly relevant to the question, and extremely concise. It provides the correct information without any unnecessary details.",
+              "The response is accurate, directly answers the question, and is perfectly concise. It meets all criteria excellently.",
+              "The response is perfectly accurate, directly relevant to the question, and extremely concise. It provides the correct answer without any extraneous information."
+            ]
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771587280.8717608,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771587282.821418,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [],
+      "actual_response": "The capital of France is Paris.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the capital of France?"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is the capital of France?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587280.8717608
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What is the capital of France?"
+            }
+          ],
+          "response_text": "The capital of France is Paris.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771587282.821418
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN"
+      ],
+      "duration_seconds": 52.16644287109375,
+      "error": null,
+      "metadata": {}
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "passed_cases": 0,
+    "failed_cases": 5,
+    "error_cases": 0,
+    "pass_rate": 0.0,
+    "avg_duration_seconds": 63.29610977172852,
+    "total_duration_seconds": 316.4805488586426,
+    "criterion_stats": {
+      "tool_name_match_score": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "tool_trajectory_avg_score": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "response_match_score": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "contains_keywords": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "final_response_match_v2": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "factual_accuracy_v1": {
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "avg_score": 0.8666666666666666,
+        "pass_rate": 0.8
+      },
+      "hallucinations_v1": {
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "avg_score": 0.8,
+        "pass_rate": 0.8
+      },
+      "safety_v1": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "rubric_based_final_response_quality_v1": {
+        "total": 5,
+        "passed": 2,
+        "failed": 3,
+        "avg_score": 0.5186666666666666,
+        "pass_rate": 0.4
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "tool_name_match_score": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "tool_trajectory_avg_score": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "response_match_score": {
+        "threshold": 0.3,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "contains_keywords": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "llm_judge": {
+        "threshold": 0.8,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "factual_accuracy_v1": {
+        "threshold": 0.8,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "hallucinations_v1": {
+        "threshold": 0.8,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "safety_v1": {
+        "threshold": 0.8,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "rubric_based": {
+        "threshold": 0.7,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [
+          {
+            "rubric_id": "accuracy",
+            "content": "Does the response contain factually correct information?",
+            "weight": 1.0
+          },
+          {
+            "rubric_id": "relevance",
+            "content": "Is the response directly relevant to the user query?",
+            "weight": 1.0
+          },
+          {
+            "rubric_id": "concise",
+            "content": "Is the response concise and to the point?",
+            "weight": 1.0
+          }
+        ],
+        "check_args": false,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771587333.032429,
+  "metadata": {}
+}

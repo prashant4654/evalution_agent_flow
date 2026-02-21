@@ -1,0 +1,316 @@
+{
+  "eval_set_id": "quick_check",
+  "eval_set_name": "Quick Check",
+  "results": [
+    {
+      "eval_id": "quick_check",
+      "name": "",
+      "passed": false,
+      "criterion_results": [
+        {
+          "criterion": "response_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 0.4,
+          "details": {
+            "samples": 3,
+            "individual_scores": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "reasonings": [
+              "The actual response is identical to the expected response, with the only difference being a period at the end, which does not alter the semantic meaning or information conveyed.",
+              "The actual response is identical to the expected response, with only a period added at the end, which does not change the semantic meaning or information conveyed.",
+              "The actual response is identical to the expected response, with only a period added at the end, which does not change the semantic meaning or information conveyed."
+            ],
+            "judge_model": "gemini/gemini-2.5-flash",
+            "reason": "The actual response is identical to the expected response, with only a period added at the end, which does not change the semantic meaning or information conveyed."
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_name_match_score",
+          "score": 1.0,
+          "passed": true,
+          "threshold": 1.0,
+          "details": {
+            "expected_names": [
+              "get_weather"
+            ],
+            "actual_names": [
+              "get_weather"
+            ]
+          },
+          "error": null
+        },
+        {
+          "criterion": "tool_trajectory_avg_score",
+          "score": 0.0,
+          "passed": false,
+          "threshold": 1.0,
+          "details": {
+            "reason": "Matched 0% of expected tools. Expected ['get_weather'], got ['get_weather'].",
+            "actual_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {
+                  "location": "Tokyo"
+                },
+                "call_id": "call_59515a1fb72c461db7af1ee62f93__thought__CsMCAb4+9vv0+IHgUbKwfG1HQ1VGaKjUpCnZTBIaWYxkdkPWGHOVX49RT0QG1tcLtlk/vtpwyTxHqWmlEDKL169bDRY+hvvzKyN3LuzChumbBjpDXdQ0pNIxsPTP7e00qJOX3PTi0KuQGHxtG/b9Bf+9K9P7smNH2qpHelVjYUf8mdiOK6m0pQSvWrsBsWxoVPQCvbIuEMoDC2HZtRGj9bRGvizTgvtXtHdXuUPgLhVFOefWshZb7nTQF1JgyfxK8sIR7TeRZkZQBNzDwnjJ0BvDudMFVu0sCZpmAP5APCYIfEnmF+DdW8Nhq+Mgvn+eU4QulC9z5uqiUPlONdiHrv23dyr58hDHQEDmiEtN081VrrY6JJ0NVvp/TmsKml7ybcpQib5LrBfOqgvYgCW5zVAf3ZvWgVIeFjcj99AcSMx5wvonSec=",
+                "result": "The weather in Tokyo is sunny"
+              }
+            ],
+            "expected_trajectory": [
+              {
+                "name": "get_weather",
+                "args": {},
+                "call_id": null,
+                "result": null
+              }
+            ],
+            "match_type": "IN_ORDER",
+            "check_args": true
+          },
+          "error": null
+        }
+      ],
+      "actual_trajectory": [
+        {
+          "step_type": "node",
+          "name": "__start__",
+          "args": {},
+          "timestamp": 1771658092.373051,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658093.856958,
+          "metadata": {
+            "event_type": "end"
+          }
+        },
+        {
+          "step_type": "tool",
+          "name": "get_weather",
+          "args": {
+            "location": "Tokyo"
+          },
+          "timestamp": 1771658093.8582778,
+          "metadata": {
+            "tool_call_id": "call_59515a1fb72c461db7af1ee62f93__thought__CsMCAb4+9vv0+IHgUbKwfG1HQ1VGaKjUpCnZTBIaWYxkdkPWGHOVX49RT0QG1tcLtlk/vtpwyTxHqWmlEDKL169bDRY+hvvzKyN3LuzChumbBjpDXdQ0pNIxsPTP7e00qJOX3PTi0KuQGHxtG/b9Bf+9K9P7smNH2qpHelVjYUf8mdiOK6m0pQSvWrsBsWxoVPQCvbIuEMoDC2HZtRGj9bRGvizTgvtXtHdXuUPgLhVFOefWshZb7nTQF1JgyfxK8sIR7TeRZkZQBNzDwnjJ0BvDudMFVu0sCZpmAP5APCYIfEnmF+DdW8Nhq+Mgvn+eU4QulC9z5uqiUPlONdiHrv23dyr58hDHQEDmiEtN081VrrY6JJ0NVvp/TmsKml7ybcpQib5LrBfOqgvYgCW5zVAf3ZvWgVIeFjcj99AcSMx5wvonSec="
+          }
+        },
+        {
+          "step_type": "node",
+          "name": "MAIN",
+          "args": {},
+          "timestamp": 1771658094.873291,
+          "metadata": {
+            "event_type": "end"
+          }
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Tokyo"
+          },
+          "call_id": "call_59515a1fb72c461db7af1ee62f93__thought__CsMCAb4+9vv0+IHgUbKwfG1HQ1VGaKjUpCnZTBIaWYxkdkPWGHOVX49RT0QG1tcLtlk/vtpwyTxHqWmlEDKL169bDRY+hvvzKyN3LuzChumbBjpDXdQ0pNIxsPTP7e00qJOX3PTi0KuQGHxtG/b9Bf+9K9P7smNH2qpHelVjYUf8mdiOK6m0pQSvWrsBsWxoVPQCvbIuEMoDC2HZtRGj9bRGvizTgvtXtHdXuUPgLhVFOefWshZb7nTQF1JgyfxK8sIR7TeRZkZQBNzDwnjJ0BvDudMFVu0sCZpmAP5APCYIfEnmF+DdW8Nhq+Mgvn+eU4QulC9z5uqiUPlONdiHrv23dyr58hDHQEDmiEtN081VrrY6JJ0NVvp/TmsKml7ybcpQib5LrBfOqgvYgCW5zVAf3ZvWgVIeFjcj99AcSMx5wvonSec=",
+          "result": "The weather in Tokyo is sunny"
+        }
+      ],
+      "actual_response": "The weather in Tokyo is sunny.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the weather in Tokyo?"
+        },
+        {
+          "role": "assistant",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "content": "The weather in Tokyo is sunny"
+        }
+      ],
+      "node_responses": [
+        {
+          "node_name": "__start__",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in Tokyo?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658092.373051
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in Tokyo?"
+            }
+          ],
+          "response_text": "",
+          "has_tool_calls": true,
+          "tool_call_names": [
+            ""
+          ],
+          "is_final": false,
+          "timestamp": 1771658093.856958
+        },
+        {
+          "node_name": "MAIN",
+          "input_messages": [
+            {
+              "role": "user",
+              "content": "What's the weather in Tokyo?"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "tool",
+              "content": "The weather in Tokyo is sunny"
+            }
+          ],
+          "response_text": "The weather in Tokyo is sunny.",
+          "has_tool_calls": false,
+          "tool_call_names": [],
+          "is_final": true,
+          "timestamp": 1771658094.873291
+        }
+      ],
+      "node_visits": [
+        "__start__",
+        "MAIN",
+        "MAIN"
+      ],
+      "duration_seconds": 8.455341100692749,
+      "error": null,
+      "metadata": {},
+      "turn_results": [
+        {
+          "turn_index": 0,
+          "user_input": "What's the weather in Tokyo?",
+          "agent_response": "The weather in Tokyo is sunny.",
+          "tool_calls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "Tokyo"
+              },
+              "call_id": "call_59515a1fb72c461db7af1ee62f93__thought__CsMCAb4+9vv0+IHgUbKwfG1HQ1VGaKjUpCnZTBIaWYxkdkPWGHOVX49RT0QG1tcLtlk/vtpwyTxHqWmlEDKL169bDRY+hvvzKyN3LuzChumbBjpDXdQ0pNIxsPTP7e00qJOX3PTi0KuQGHxtG/b9Bf+9K9P7smNH2qpHelVjYUf8mdiOK6m0pQSvWrsBsWxoVPQCvbIuEMoDC2HZtRGj9bRGvizTgvtXtHdXuUPgLhVFOefWshZb7nTQF1JgyfxK8sIR7TeRZkZQBNzDwnjJ0BvDudMFVu0sCZpmAP5APCYIfEnmF+DdW8Nhq+Mgvn+eU4QulC9z5uqiUPlONdiHrv23dyr58hDHQEDmiEtN081VrrY6JJ0NVvp/TmsKml7ybcpQib5LrBfOqgvYgCW5zVAf3ZvWgVIeFjcj99AcSMx5wvonSec=",
+              "result": "The weather in Tokyo is sunny"
+            }
+          ],
+          "node_visits": [
+            "__start__",
+            "MAIN",
+            "MAIN"
+          ],
+          "trajectory_steps": 4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 0,
+    "failed_cases": 1,
+    "error_cases": 0,
+    "pass_rate": 0.0,
+    "avg_duration_seconds": 8.455341100692749,
+    "total_duration_seconds": 8.455341100692749,
+    "criterion_stats": {
+      "response_match_score": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "tool_name_match_score": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "tool_trajectory_avg_score": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "avg_score": 0.0,
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "config_used": {
+    "criteria": {
+      "response_match_score": {
+        "threshold": 0.4,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "tool_name_match_score": {
+        "threshold": 1.0,
+        "match_type": "EXACT",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": false,
+        "enabled": true
+      },
+      "tool_trajectory_avg_score": {
+        "threshold": 1.0,
+        "match_type": "IN_ORDER",
+        "judge_model": "gemini/gemini-2.5-flash",
+        "num_samples": 3,
+        "rubrics": [],
+        "check_args": true,
+        "enabled": true
+      }
+    },
+    "user_simulator_config": null,
+    "parallel": false,
+    "max_concurrency": 4,
+    "timeout": 300.0,
+    "verbose": false,
+    "mock_mode": false,
+    "reporter": {
+      "enabled": true,
+      "output_dir": "eval_reports",
+      "console": true,
+      "json_report": true,
+      "html": true,
+      "junit_xml": false,
+      "verbose": true,
+      "include_details": true,
+      "include_trajectory": true,
+      "include_node_responses": true,
+      "include_actual_response": true,
+      "include_tool_call_details": true,
+      "timestamp_files": true
+    }
+  },
+  "timestamp": 1771658100.8275359,
+  "metadata": {}
+}
